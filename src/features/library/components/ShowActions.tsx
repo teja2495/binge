@@ -25,17 +25,15 @@ export function ShowActions({ show, size = 'regular' }: ShowActionsProps) {
 
   return (
     <div className={styles.actions} role="group" aria-label={`Save ${show.name}`}>
-      {/* Cards have little room, and their menu takes a started show off the Watchlist. */}
-      {(size === 'regular' || !isStarted) && (
+      {/* Cards have little room, and only show these buttons on started shows. */}
+      {size === 'regular' && (
         <Button
-          size={size}
           className={styles.watchlist}
           aria-pressed={isWanted}
           onClick={() => actions.setWanted(!isWanted)}
         >
           <BookmarkIcon isFilled={isWanted} />
-          {/* The full label is wider than a card. */}
-          {size === 'small' ? 'Watchlist' : isWanted ? 'Saved to Watchlist' : 'Save to Watchlist'}
+          {isWanted ? 'Saved to Watchlist' : 'Save to Watchlist'}
         </Button>
       )}
       {entry && isWatched ? (

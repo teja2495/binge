@@ -48,6 +48,8 @@
 }
 
 html {
+  /* Keeps whatever is scrolled to or focused clear of the fixed header. */
+  scroll-padding-top: var(--header);
   background: var(--tint);
   -webkit-text-size-adjust: 100%;
 }

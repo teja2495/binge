@@ -1,0 +1,8 @@
+.progress {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2rem 0.625rem 0.625rem;
+  border-radius: 0 0 var(--radius) var(--radius);
+  /* Keeps the bar readable on a bright poster. */
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
+}

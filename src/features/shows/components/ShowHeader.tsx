@@ -5,6 +5,7 @@ import { useLibraryEntry } from '@/features/library/model/store'
 import { minutesOf, progressOf, shelfOf, timesSeen } from '@/features/library/model/entry'
 import { cx } from '@/shared/lib/cx'
 import { formatMinutes, formatYears } from '@/shared/lib/format'
+import { ButtonLink } from '@/shared/ui/Button'
 import type { Show } from '../types'
 import { Hero } from './Hero'
 import styles from './ShowHeader.module.css'
@@ -20,7 +21,16 @@ export function ShowHeader({ show }: { show: Show }) {
   ].filter(([, value]) => value)
 
   return (
-    <Hero show={show} title={show.name} size="short">
+    <Hero
+      show={show}
+      title={show.name}
+      size="short"
+      top={
+        <ButtonLink size="small" to="/">
+          <span aria-hidden="true">←</span> Home
+        </ButtonLink>
+      }
+    >
       {show.summary && <Summary text={show.summary} />}
       <dl className={styles.facts}>
         {facts.map(([label, value]) => (

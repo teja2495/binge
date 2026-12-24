@@ -43,15 +43,18 @@
   width: clamp(9rem, 12vw, 11rem);
 }
 
-.rail button {
+.rail a {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  padding: 0;
-  border: 0;
   border-radius: var(--radius);
-  background: none;
-  text-align: left;
+  text-decoration: none;
+  transition: opacity 200ms;
+}
+
+@media (hover: hover) {
+  .rail:hover a:not(:hover) {
+    opacity: 0.7;
+  }
 }
 
 .poster {
@@ -67,25 +70,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.72;
-  transition: opacity 200ms;
-}
-
-.rail button:hover img,
-.rail [aria-pressed='true'] img {
-  opacity: 1;
-}
-
-.rail [aria-pressed='true'] .poster {
-  box-shadow: 0 0 0 2px var(--text);
-}
-
-.progress {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 2rem 0.625rem 0.625rem;
-  /* Keeps the bar readable on a bright poster. */
-  background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
 }
 
 .name {

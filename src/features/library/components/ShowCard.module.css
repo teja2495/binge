@@ -27,10 +27,10 @@
   display: grid;
 }
 
-/* The rating has the top corner. */
+/* The rating has the top corner, and the progress bar the bottom edge. */
 .poster .newEpisode {
   top: auto;
-  bottom: 0.5rem;
+  bottom: 1.375rem;
 }
 
 .link h3 {

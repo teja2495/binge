@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { NewEpisodeBadge } from '@/features/library/components/NewEpisodeBadge'
-import { progressOf } from '@/features/library/model/entry'
+import { ShowProgress } from '@/features/library/components/ShowProgress'
 import type { LibraryEntry } from '@/features/library/model/types'
 import { useShowActions } from '@/features/library/useShowActions'
 import { Hero } from '@/features/shows/components/Hero'
@@ -10,7 +11,6 @@ import { showQueries } from '@/features/shows/queries'
 import type { Episode } from '@/features/shows/types'
 import { Button, ButtonLink } from '@/shared/ui/Button'
 import { Poster } from '@/shared/ui/Poster'
-import { ProgressBar } from '@/shared/ui/ProgressRun'
 import styles from './UpNext.module.css'
 
 const MAX_SHOWS = 8
@@ -21,7 +21,7 @@ interface UpNextProps {
   isWatching?: boolean
 }
 
-/** One show leads the page. The In Progress rail below it switches to the others. */
+/** One show leads the page. The In Progress rail below it links to every show. */
 export function UpNext({ entries, isWatching = false }: UpNextProps) {
   const [selectedId, setSelectedId] = useState<number | null>(null)
   const listed = entries.slice(0, MAX_SHOWS)
@@ -72,12 +72,7 @@ export function UpNext({ entries, isWatching = false }: UpNextProps) {
           </header>
           <ul className={styles.rail}>
             {listed.map((entry) => (
-              <RailItem
-                key={entry.show.id}
-                entry={entry}
-                isSelected={entry === selected}
-                onSelect={() => setSelectedId(entry.show.id)}
-              />
+              <RailItem key={entry.show.id} entry={entry} />
             ))}
           </ul>
         </section>
@@ -94,35 +89,24 @@ const placeOf = ({ season, number }: Episode) =>
 const describe = (episode: Episode) =>
   placeOf(episode) + (episode.runtime ? `, ${episode.runtime} min` : '')
 
-interface RailItemProps {
-  entry: LibraryEntry
-  isSelected: boolean
-  onSelect: () => void
-}
-
-function RailItem({ entry, isSelected, onSelect }: RailItemProps) {
+function RailItem({ entry }: { entry: LibraryEntry }) {
   const { show } = entry
   const { data: episodes } = useQuery(showQueries.episodes(show.id))
   const next = episodes && nextUnwatched(episodes, entry.watched)
-  const { watched, aired } = progressOf(entry)
 
   return (
     <li>
-      <button type="button" aria-pressed={isSelected} onClick={onSelect}>
+      <Link to={`/shows/${show.id}`}>
         <span className={styles.poster}>
           {show.poster && <Poster src={show.poster} name="" />}
           <NewEpisodeBadge entry={entry} />
-          {aired !== null && aired > 0 && (
-            <span className={styles.progress}>
-              <ProgressBar value={watched} max={aired} label={`${watched} of ${aired} episodes`} />
-            </span>
-          )}
+          <ShowProgress entry={entry} />
         </span>
         <span className={styles.name}>{show.name}</span>
         <span className={styles.place}>
           {next ? placeOf(next) : episodes ? 'Up to date' : '\u00a0'}
         </span>
-      </button>
+      </Link>
     </li>
   )
 }

@@ -22,8 +22,8 @@ interface ShowCardProps {
 export const ShowCard = memo(function ShowCard({ show, shelf }: ShowCardProps) {
   const entry = useLibraryEntry(show.id)
   const hasStarted = entry && shelfOf(entry) !== 'want'
-  // On a finished show, progress and a Watched button would only repeat its title.
-  const isPlain = entry && shelfOf(entry) === 'watched'
+  // On a finished show, progress would only repeat its title.
+  const isFinished = entry && shelfOf(entry) === 'watched'
   const facts = [show.channel, formatYears(show.startYear, show.endYear, show.status)]
 
   return (
@@ -31,6 +31,7 @@ export const ShowCard = memo(function ShowCard({ show, shelf }: ShowCardProps) {
       <Link to={`/shows/${show.id}`} className={styles.link}>
         <span className={styles.poster}>
           <Poster src={show.poster} name={show.name} />
+          {hasStarted && !isFinished && <ShowProgress entry={entry} />}
           {entry && <NewEpisodeBadge entry={entry} className={styles.newEpisode} />}
         </span>
         <h3>{show.name}</h3>
@@ -38,8 +39,8 @@ export const ShowCard = memo(function ShowCard({ show, shelf }: ShowCardProps) {
       <PosterRating showId={show.id} />
       {entry && <ShowMenu show={show} shelf={shelf} />}
       <p className={styles.facts}>{facts.filter(Boolean).join(', ')}</p>
-      {hasStarted && !isPlain && <ShowProgress entry={entry} />}
-      {!isPlain && <ShowActions show={show} size="small" />}
+      {/* The other lists keep their actions in the menu. */}
+      {shelf === 'watching' && <ShowActions show={show} size="small" />}
     </li>
   )
 })

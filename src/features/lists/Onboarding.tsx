@@ -2,7 +2,7 @@ import type { Shelf } from '@/features/library/model/types'
 import { useProfileStore } from '@/features/profile/profileStore'
 import { AddShows } from './AddShows'
 
-const STEPS: Shelf[] = ['watched', 'watching', 'stopped', 'want']
+const STEPS: Shelf[] = ['watched', 'watching', 'want']
 
 /** The first thing a new person sees. Every step can be skipped, and all are saved at the end. */
 export function Onboarding() {
