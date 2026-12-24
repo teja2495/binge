@@ -1,0 +1,97 @@
+.section {
+  margin-top: 4rem;
+}
+
+.section > p {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+
+/* Runs to the edges of the screen. */
+.mosaic {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: 1.5rem calc(var(--gutter) * -1) 0;
+}
+
+.mosaic li {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  padding: 1.5px;
+  container-type: size;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  background: var(--panel);
+  text-decoration: none;
+}
+
+.tile:focus-visible {
+  outline-offset: -4px;
+}
+
+.tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  transition:
+    transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 500ms ease-out;
+}
+
+.tile .background {
+  opacity: 0;
+}
+
+.tile .loaded {
+  opacity: 1;
+}
+
+.tile:hover img {
+  transform: scale(1.04);
+}
+
+.label {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  padding: 3rem 0.875rem 0.625rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
+  line-height: 1.25;
+}
+
+.label strong {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+
+@container (max-width: 7rem) or (max-height: 5rem) {
+  .label {
+    padding: 1.5rem 0.5rem 0.375rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .mosaic {
+    aspect-ratio: 3 / 4;
+  }
+
+  .mosaic li {
+    left: var(--tall-x);
+    top: var(--tall-y);
+    width: var(--tall-w);
+    height: var(--tall-h);
+  }
+}

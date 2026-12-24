@@ -1,0 +1,41 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 1.375rem;
+  /* Starts at the top of the screen, behind the header. */
+  min-height: 100svh;
+  margin-top: calc((var(--header) + 1.5rem) * -1);
+  padding-top: calc(var(--header) + 3rem);
+  padding-bottom: 2rem;
+}
+
+.short {
+  min-height: 84svh;
+}
+
+.hero h1 {
+  max-width: 12em;
+  font-size: clamp(3.25rem, 8.2vw, 8.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+
+.hero .long {
+  font-size: clamp(2.5rem, 5.4vw, 5.5rem);
+  line-height: 1;
+}
+
+@media (max-width: 40rem) {
+  .hero {
+    /* Room for the navigation along the bottom. */
+    min-height: calc(100svh - 4rem);
+    padding-bottom: 1rem;
+  }
+
+  .short {
+    min-height: 80svh;
+  }
+}

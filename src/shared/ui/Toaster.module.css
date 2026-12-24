@@ -1,0 +1,61 @@
+.region {
+  position: fixed;
+  inset: auto 1rem 1.25rem;
+  z-index: 20;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  max-width: 36rem;
+  padding: 0.625rem 0.625rem 0.625rem 1.125rem;
+  border-radius: 2rem;
+  background: var(--text);
+  color: var(--ink);
+  font-weight: 500;
+  pointer-events: auto;
+  animation: rise 180ms ease-out;
+}
+
+.toast button {
+  flex: none;
+}
+
+.close {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.close:focus-visible,
+.toast button:focus-visible {
+  outline-color: var(--ink);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(0.75rem);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  .region {
+    bottom: 5rem;
+  }
+}
+
+/* The toast is white, so its button is the page colour. */
+.toast .action,
+.toast .action:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--text);
+}

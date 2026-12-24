@@ -1,0 +1,45 @@
+.section {
+  margin-top: 3rem;
+}
+
+.section header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.25rem;
+  margin-bottom: 1rem;
+}
+
+/* Runs to the edges of the screen, so a cut-off poster shows there is more. */
+.row {
+  display: flex;
+  gap: 1rem;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 4px var(--gutter) 1rem;
+  overflow-x: auto;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.row li {
+  flex: none;
+  width: clamp(8rem, 12vw, 11rem);
+  scroll-snap-align: start;
+}
+
+.row a {
+  display: block;
+  border-radius: var(--radius);
+  transition: opacity 200ms;
+}
+
+.row:hover a:not(:hover) {
+  opacity: 0.7;
+}
+
+.placeholder {
+  aspect-ratio: 210 / 295;
+  border-radius: var(--radius);
+  background: var(--panel);
+}

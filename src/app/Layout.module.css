@@ -1,0 +1,101 @@
+.app {
+  position: relative;
+  /* Keeps the backdrop, at z-index -1, above the page colour. */
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 30;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--ink);
+}
+
+.skip:focus {
+  top: 0.75rem;
+}
+
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header);
+  padding-inline: var(--gutter);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-right: -0.875rem;
+}
+
+.nav a {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.875rem;
+  border-radius: 1.375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  background: var(--panel);
+}
+
+.nav a:global(.active) {
+  background: var(--glass);
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  padding: calc(var(--header) + 1.5rem) var(--gutter) 5rem;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.footer {
+  padding: 1.5rem var(--gutter) 2rem;
+  color: var(--muted);
+  font-size: var(--size-small);
+}
+
+@media (max-width: 40rem) {
+  .nav {
+    position: fixed;
+    inset: auto 0 0;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--tint) 88%, transparent);
+    backdrop-filter: blur(20px);
+  }
+
+  .nav a {
+    flex: 1;
+  }
+
+  .footer {
+    padding-bottom: 6rem;
+  }
+}

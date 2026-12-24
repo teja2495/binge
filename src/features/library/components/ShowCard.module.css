@@ -1,0 +1,45 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(10.5rem, 44%), 1fr));
+  gap: 2.25rem 1.25rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  /* Skips layout and paint for cards far below the fold. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 26rem;
+}
+
+.link {
+  display: grid;
+  gap: 0.75rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.link h3 {
+  font-size: 1.0625rem;
+  font-weight: 550;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.link:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* content-visibility clips outlines, so the focus ring sits inside. */
+.card :focus-visible {
+  outline-offset: -3px;
+}
+
+.facts {
+  flex: 1;
+  color: var(--muted);
+  font-size: var(--size-small);
+}

@@ -1,0 +1,127 @@
+@import '@fontsource-variable/host-grotesk/wght.css';
+
+/* Registered so the page colour can fade from one show to the next. */
+@property --tint {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #101614;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* The page is always --tint, which Backdrop takes from the show's own artwork.
+     Everything else is white, solid or see-through, so it works on any colour. */
+  --text: #fff;
+  --muted: rgb(255 255 255 / 0.74);
+  --control: rgb(255 255 255 / 0.55);
+  --line: rgb(255 255 255 / 0.16);
+  --panel: rgb(255 255 255 / 0.08);
+  --glass: rgb(255 255 255 / 0.16);
+  --ink: #0b1512;
+
+  --font: 'Host Grotesk Variable', system-ui, sans-serif;
+
+  --size-small: 0.875rem;
+  --size-lead: 1.25rem;
+  --size-heading: 1.625rem;
+  --size-title: clamp(2.75rem, 6vw, 5.5rem);
+
+  --gutter: clamp(1rem, 4vw, 5rem);
+  --header: 5rem;
+  --radius: 10px;
+
+  transition: --tint 900ms ease-out;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--tint);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font: 400 1rem/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--size-title);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+h2 {
+  font-size: var(--size-heading);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

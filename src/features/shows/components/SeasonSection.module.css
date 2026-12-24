@@ -1,0 +1,41 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+}
+
+.header h2 button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+
+.chevron {
+  width: 1rem;
+  transform: rotate(-90deg);
+  transition: transform 200ms;
+}
+
+[aria-expanded='true'] > .chevron {
+  transform: none;
+}
+
+.count {
+  flex: 1;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.episodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(14.5rem, 46%), 1fr));
+  gap: 1.75rem 1rem;
+  padding-top: 0.875rem;
+}

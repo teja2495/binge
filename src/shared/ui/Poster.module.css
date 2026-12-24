@@ -1,0 +1,19 @@
+.poster {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 210 / 295;
+  border-radius: var(--radius);
+  background: var(--panel);
+  object-fit: cover;
+}
+
+.missing {
+  display: flex;
+  align-items: flex-end;
+  padding: 0.75rem;
+  overflow: hidden;
+  color: var(--muted);
+  font-weight: 550;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}

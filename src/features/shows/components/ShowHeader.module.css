@@ -1,0 +1,26 @@
+.summary {
+  max-width: 44rem;
+  font-size: 1.0625rem;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.25rem;
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: var(--size-small);
+}
+
+.facts dd {
+  font-weight: 500;
+}
+
+/* On phones a long summary would push the buttons off the screen, so it goes last. */
+@media (max-width: 40rem) {
+  .summary {
+    order: 1;
+  }
+}

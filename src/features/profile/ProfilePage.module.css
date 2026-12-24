@@ -1,0 +1,33 @@
+.empty {
+  max-width: 34rem;
+  margin-top: 2rem;
+  font-size: var(--size-lead);
+}
+
+.time {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.3em;
+  font-size: clamp(3rem, 8.4vw, 9rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.total strong {
+  font-weight: inherit;
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  color: var(--muted);
+  font-size: var(--size-lead);
+}

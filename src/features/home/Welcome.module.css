@@ -1,0 +1,8 @@
+.intro {
+  max-width: 34rem;
+  font-size: var(--size-lead);
+}
+
+.form {
+  width: min(34rem, 100%);
+}

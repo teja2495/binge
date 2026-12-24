@@ -1,0 +1,11 @@
+.message {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  max-width: 34rem;
+  padding-block: 2rem;
+}
+
+.message p {
+  color: var(--muted);
+}

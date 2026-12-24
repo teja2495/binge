@@ -1,0 +1,34 @@
+.chart {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 46rem;
+  margin-top: 4rem;
+}
+
+.genres {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.genres li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 0.375rem;
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+}
+
+.genreBar {
+  grid-column: 1 / -1;
+  height: 0.5rem;
+  min-width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--text);
+}
+
+.note {
+  color: var(--muted);
+  font-size: var(--size-small);
+}
