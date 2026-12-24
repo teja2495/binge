@@ -67,6 +67,8 @@ Import across folders with the `@/` alias for `src/`. Styles are CSS modules nex
 
 ## Publishing
 
-The app isn't deployed anywhere. Don't add a deployment, GitHub Pages included, unless asked.
+This checkout is the source of truth for both builds. Use the deploy-binge skill when asked to publish to the existing ChatGPT Site. Keep deployment Git operations in the separate Sites checkout.
+
+Run `npm run build:sites` to build and check the authenticated Worker in `dist-sites/`. Only Sites uses ChatGPT identity, account-specific storage keys and online navigation. Never cache personalized HTML or session responses. Preserve the original storage keys and offline shell for standalone builds.
 
 The repository is public. Never commit secrets, personal details or a real exported profile (`binge-profile-*.json`).

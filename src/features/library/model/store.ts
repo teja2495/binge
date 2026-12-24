@@ -1,13 +1,14 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import type { Episode, Show } from '@/features/shows/types'
+import { accountKey } from '@/shared/lib/account'
 import { safeLocalStorage } from '@/shared/lib/safeStorage'
 import {
   changeTimesSeen, clearProgress, createEntry, placeOn, setEpisodesWatched, setTimesSeen, setWanted, syncEntry,
 } from './entry'
 import type { EarlierChoice, Entries, LibraryEntry, SavedShow, TypedList } from './types'
 
-const STORAGE_KEY = 'binge.library'
+const STORAGE_KEY = accountKey('binge.library')
 
 export interface PlacedShow {
   show: Show | SavedShow

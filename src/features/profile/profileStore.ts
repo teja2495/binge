@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import type { Shelf } from '@/features/library/model/types'
+import { accountKey } from '@/shared/lib/account'
 import { safeLocalStorage } from '@/shared/lib/safeStorage'
 
 export type ListDrafts = Record<Shelf, string>
@@ -34,7 +35,7 @@ export const useProfileStore = create<ProfileState>()(
       finishOnboarding: () => set({ isOnboarded: true, onboardingDrafts: NO_DRAFTS }),
     }),
     {
-      name: 'binge.profile',
+      name: accountKey('binge.profile'),
       version: 2,
       // Version 1 could have drafts without the Watchlist, or none at all.
       migrate: (saved) => {

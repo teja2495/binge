@@ -1,4 +1,4 @@
-/* Keeps a copy of the app, so it opens without a connection.
+/* Standalone builds cache the app shell. Sites caches only static assets.
    The build puts VERSION and FILES above this line and writes it to /sw.js (see vite.config.ts).
    Requests to other sites, TVmaze included, never go through here. */
 /* global VERSION, FILES */
@@ -31,7 +31,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event
   if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return
-  // Every page is the same document. The router picks what to show.
+  // Sites omits the shell so navigation and session checks always reach the sign-in gate.
+  if (!FILES.includes('/') && (request.mode === 'navigate' || !FILES.includes(new URL(request.url).pathname))) return
   const key = request.mode === 'navigate' ? '/' : request
   event.respondWith(
     caches

@@ -9,15 +9,23 @@ const pathTo = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
 /** Writes /sw.js with the list of built files. Its version changes whenever any of them does. */
 function serviceWorker(): Plugin {
+  let sites = false
   return {
     name: 'binge-service-worker',
     apply: 'build',
+    configResolved(config) {
+      sites = config.mode === 'sites'
+    },
+    transformIndexHtml(html) {
+      return sites ? html.replace('rel="manifest"', 'rel="manifest" crossorigin="use-credentials"') : html
+    },
     generateBundle: {
       order: 'post',
       handler(_, bundle) {
         const source = readFileSync(pathTo('./src/features/install/serviceWorker.js'), 'utf8')
         const hash = createHash('sha256').update(source)
-        const files = ['/']
+        const files: string[] = sites ? [] : ['/']
+        hash.update(JSON.stringify(files))
         for (const name of Object.keys(bundle).sort()) {
           const file = bundle[name]!
           hash.update(name).update(file.type === 'chunk' ? file.code : file.source)

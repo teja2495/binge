@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import { needsManualInstall, promptInstall, useInstallStore } from '@/features/install/installStore'
 import { useLibraryStore } from '@/features/library/model/store'
 import { EditLists } from '@/features/lists/EditLists'
+import { account } from '@/shared/lib/account'
 import { plural } from '@/shared/lib/format'
 import { Button } from '@/shared/ui/Button'
 import { Menu } from '@/shared/ui/Menu'
@@ -13,6 +14,7 @@ import styles from './ProfileMenu.module.css'
 
 /** The Profile button in the header, with everything that affects the saved data as a whole. */
 export function ProfileMenu() {
+  const label = account?.name || 'Profile'
   const id = useId()
   const navigate = useNavigate()
   const fileInput = useRef<HTMLInputElement>(null)
@@ -67,8 +69,8 @@ export function ProfileMenu() {
 
   return (
     <div className={styles.profile}>
-      <button type="button" className={styles.trigger} popoverTarget={id}>
-        Profile
+      <button type="button" className={styles.trigger} popoverTarget={id} title={account?.name}>
+        {label}
       </button>
       <Menu id={id}>
         <button {...closesMenu} onClick={() => setEditing(true)}>
@@ -91,6 +93,11 @@ export function ProfileMenu() {
         <button {...closesMenu} onClick={openReset}>
           Reset
         </button>
+        {account && (
+          <button {...closesMenu} onClick={() => window.location.assign('/signout-with-chatgpt?return_to=%2F')}>
+            Sign out
+          </button>
+        )}
       </Menu>
       {isEditing && <EditLists onClose={() => setEditing(false)} />}
       <input
@@ -139,7 +146,7 @@ export function ProfileMenu() {
         <p>Open your browser's Share menu and choose Add to Home Screen.</p>
         <p>
           The installed app keeps its own library. To bring this one along, export your profile
-          first, then choose Import from the Profile menu in the app.
+          first, then choose Import from the {account ? 'menu under your name' : 'Profile menu'} in the app.
         </p>
         <div className={styles.actions}>
           <Button variant="primary" onClick={() => installDialog.current?.close()}>

@@ -2,7 +2,7 @@
 
 Track the TV shows and episodes you watch, right in your browser.
 
-There is no account and no backend. Your library is saved in your browser, and you can export it to a file and import it again on another device.
+The standalone app needs no account or backend. Your library is saved in your browser, and you can export it to a file and import it again on another device.
 
 ## Features
 
@@ -49,6 +49,12 @@ npm run dev      # http://localhost:5180
 ## Hosting
 
 Serve `dist/` from the root of a domain, and return `index.html` for unknown paths so links like `/shows/82` work. Installing and offline use need HTTPS. Serve `sw.js` without long-term caching, so updates arrive.
+
+### ChatGPT Sites
+
+Run `npm run build:sites` to build and check the Worker in `dist-sites/server/index.js`. This mode relies on identity headers supplied by ChatGPT Sites and requires a connection to open the app. It separates libraries by account in this browser. Sign-in does not sync your library across devices.
+
+The standalone build and local preview still use `dist/`. Keep the hosted deployment manifest in the Sites checkout. Deploy only the packaged Worker and its hosting metadata.
 
 ## Built with
 

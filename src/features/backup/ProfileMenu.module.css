@@ -3,6 +3,13 @@
   margin-right: -0.875rem;
 }
 
+.trigger[title] {
+  max-width: min(24vw, 14rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .trigger {
   min-height: 2.75rem;
   padding: 0 0.875rem;
