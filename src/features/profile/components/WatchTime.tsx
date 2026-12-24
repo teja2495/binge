@@ -6,13 +6,9 @@ import styles from './WatchTime.module.css'
 export function WatchTime({ stats }: { stats: ProfileStats }) {
   const total = exactUnits(stats.minutes).map(([value, unit]) => plural(value, unit)).join(' ')
   const counts = [
-    [stats.shelves.watched, plural(stats.shelves.watched, 'show watched', 'shows watched')],
-    [stats.rewatchedShows, `${stats.rewatchedShows.toLocaleString()} seen more than once`],
-    [stats.episodes, plural(stats.episodes, 'episode watched', 'episodes watched')],
-    [stats.seasonsStarted, plural(stats.seasonsStarted, 'season started', 'seasons started')],
-    [stats.shelves.watching, `${stats.shelves.watching.toLocaleString()} watching now`],
-    [stats.shelves.want, `${stats.shelves.want.toLocaleString()} on your watchlist`],
-    [stats.shelves.stopped, `${stats.shelves.stopped.toLocaleString()} stopped`],
+    [stats.shows, plural(stats.shows, 'show')],
+    [stats.episodes, plural(stats.episodes, 'episode')],
+    [stats.seasonsStarted, plural(stats.seasonsStarted, 'season')],
   ] as const
 
   return (

@@ -22,6 +22,17 @@
   text-decoration: none;
 }
 
+.poster {
+  position: relative;
+  display: grid;
+}
+
+/* The rating has the top corner. */
+.poster .newEpisode {
+  top: auto;
+  bottom: 0.5rem;
+}
+
 .link h3 {
   font-size: 1.0625rem;
   font-weight: 550;

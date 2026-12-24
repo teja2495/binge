@@ -1,0 +1,50 @@
+.counter {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 2rem;
+  background: var(--glass);
+  /* The same outline as a pressed button. */
+  box-shadow: inset 0 0 0 2px var(--text);
+  backdrop-filter: blur(18px);
+}
+
+.counter button {
+  width: 3.125rem;
+  height: 3.125rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.counter button:hover:not(:disabled) {
+  background: var(--glass);
+}
+
+.counter button:disabled {
+  opacity: 0.4;
+}
+
+.counter output {
+  /* Keeps the plus button still while the number changes. */
+  min-width: 8.5rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.small {
+  font-size: var(--size-small);
+}
+
+.small button {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  font-size: 1.125rem;
+}
+
+.small output {
+  min-width: 7.25rem;
+}

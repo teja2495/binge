@@ -27,12 +27,27 @@ function parseTitle(text: string): ListedTitle {
   }
 }
 
-/** Reads "Friends (3), Dark, Shameless (2011) (2)". New lines separate shows too. */
+/** A title in quotes with any brackets after it, or everything up to the next separator. */
+const ITEM = /\s*(?:["“”]([^"“”\n]+)["“”]((?:\s*[([][^()[\]\n]*[)\]])*)[^\S\n]*(?=[,\n]|$)|([^,\n]+))/g
+
+function parseItem([, quoted, brackets, plain]: RegExpMatchArray): ListedTitle {
+  if (quoted === undefined) return parseTitle(plain ?? '')
+  const { title, year, times } = parseTitle(brackets ?? '')
+  return { title: `${quoted.trim()} ${title}`.trim(), year, times }
+}
+
+/** The same for two titles that ask for the same show. */
+export const titleKey = ({ title, year }: ListedTitle) => `${title.toLowerCase()}|${year}`
+
+/**
+ * Reads "Friends (3), Dark, Shameless (2011) (2)". New lines separate shows too.
+ * Quotes keep a title with a comma whole: "Love, Death & Robots".
+ */
 export function parseTitles(text: string): ListedTitle[] {
   const byName = new Map<string, ListedTitle>()
-  for (const item of text.split(/[,\n]/).map(parseTitle)) {
+  for (const item of [...text.matchAll(ITEM)].map(parseItem)) {
     if (!item.title) continue
-    const key = `${item.title.toLowerCase()}|${item.year}`
+    const key = titleKey(item)
     const earlier = byName.get(key)
     if (!earlier) byName.set(key, item)
     else if (item.times !== null) earlier.times = Math.max(earlier.times ?? 1, item.times)
@@ -40,7 +55,22 @@ export function parseTitles(text: string): ListedTitle[] {
   return [...byName.values()]
 }
 
-const simplify = (name: string) =>
+/** Writes a title so that `parseTitles` reads the same one back. */
+export function formatTitle(name: string, year: string | null, times: number | null): string {
+  const title = name.replace(/["“”]/g, "'").replace(/\s+/g, ' ').trim()
+  const [read] = parseTitles(title)
+  const isPlain = read?.title === title && read.year === null && read.times === null
+  return [
+    isPlain ? title : `"${title}"`,
+    year && `(${year})`,
+    times !== null && times > 1 && `(${Math.min(times, 99)})`,
+  ]
+    .filter(Boolean)
+    .join(' ')
+}
+
+/** For comparing names without regard to case, accents or punctuation. */
+export const simplify = (name: string) =>
   name
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
@@ -74,4 +104,14 @@ export function rankMatches(shows: Show[], { title, year }: ListedTitle): Show[]
       (match > 0 ? b.popularity - a.popularity : 0)
     )
   })
+}
+
+/** True when only one of the matches can be meant, so there is nothing to ask. */
+export function isCertain(matches: Show[], listed: ListedTitle): boolean {
+  const exact = matches.filter(
+    (show) =>
+      nameMatch(show, listed.title) === 2 &&
+      (listed.year === null || show.startYear === listed.year),
+  )
+  return exact.length === 1
 }

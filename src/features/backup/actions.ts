@@ -1,7 +1,7 @@
 import { mergeEntries } from '@/features/library/model/entry'
 import { useLibraryStore } from '@/features/library/model/store'
 import type { Entries } from '@/features/library/model/types'
-import { useProfileStore } from '@/features/profile/profileStore'
+import { NO_DRAFTS, useProfileStore } from '@/features/profile/profileStore'
 import { localDateKey } from '@/shared/lib/format'
 import type { Backup } from './format'
 
@@ -50,5 +50,22 @@ export function importBackup(backup: Backup, mode: ImportMode): () => void {
   return () => {
     library.replaceAll(library.entries)
     profile.setName(profile.name)
+  }
+}
+
+/** Empties the library and profile, as on a first visit. Returns a function that undoes it. */
+export function resetEverything(): () => void {
+  const { entries, replaceAll } = useLibraryStore.getState()
+  const { name, isOnboarded, onboardingStep, onboardingDrafts } = useProfileStore.getState()
+  replaceAll({})
+  useProfileStore.setState({
+    name: '',
+    isOnboarded: false,
+    onboardingStep: 0,
+    onboardingDrafts: NO_DRAFTS,
+  })
+  return () => {
+    replaceAll(entries)
+    useProfileStore.setState({ name, isOnboarded, onboardingStep, onboardingDrafts })
   }
 }

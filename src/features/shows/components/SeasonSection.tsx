@@ -1,3 +1,6 @@
+import { WatchCounter } from '@/features/library/components/WatchCounter'
+import { usualTimes } from '@/features/library/model/entry'
+import type { WatchedEpisode } from '@/features/library/model/types'
 import { plural } from '@/shared/lib/format'
 import { Button } from '@/shared/ui/Button'
 import { hasAired } from '../episodes'
@@ -10,10 +13,12 @@ interface SeasonSectionProps {
   /** The title as it reads mid-sentence. */
   label: string
   episodes: Episode[]
-  watched: Record<string, unknown>
+  watched: Record<string, WatchedEpisode>
   isOpen: boolean
   onToggleOpen: () => void
   onToggleAll: (episodes: Episode[], isWatched: boolean) => void
+  /** Adds a viewing of these episodes, or takes one away. */
+  onChangeTimes: (episodes: Episode[], by: 1 | -1) => void
   onToggleEpisode: (episode: Episode, isWatched: boolean) => void
 }
 
@@ -25,6 +30,7 @@ export function SeasonSection({
   isOpen,
   onToggleOpen,
   onToggleAll,
+  onChangeTimes,
   onToggleEpisode,
 }: SeasonSectionProps) {
   const aired = episodes.filter((episode) => hasAired(episode))
@@ -32,6 +38,7 @@ export function SeasonSection({
   const isComplete = aired.length > 0 && seen === aired.length
   // A season still airing keeps its count, even when it's all caught up.
   const isFinished = isComplete && aired.length === episodes.length
+  const times = isComplete ? usualTimes(aired.map((episode) => watched[episode.id]!)) : 0
 
   return (
     <section className={styles.season}>
@@ -50,7 +57,8 @@ export function SeasonSection({
             </svg>
           </button>
         </h2>
-        {!isFinished && (
+        {/* Progress shows only while open. A season yet to air always says so. */}
+        {!isFinished && (isOpen || aired.length === 0) && (
           <span className={styles.count}>
             {aired.length > 0
               ? `${seen} of ${aired.length} watched`
@@ -58,13 +66,21 @@ export function SeasonSection({
           </span>
         )}
         {aired.length > 0 && (
-          <Button
-            size="small"
-            aria-label={isComplete ? `Mark as Not Watched: ${label}` : undefined}
-            onClick={() => onToggleAll(aired, !isComplete)}
-          >
-            {isComplete ? 'Mark as Not Watched' : `Mark ${label} as watched`}
-          </Button>
+          <div className={styles.actions}>
+            {isComplete ? (
+              <WatchCounter
+                label={label}
+                times={times}
+                size="small"
+                onChange={(by) => onChangeTimes(aired, by)}
+                onClear={() => onToggleAll(aired, false)}
+              />
+            ) : (
+              <Button size="small" onClick={() => onToggleAll(aired, true)}>
+                Mark {label} as watched
+              </Button>
+            )}
+          </div>
         )}
       </header>
       {isOpen && (

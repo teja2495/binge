@@ -3,6 +3,29 @@
   font-size: 1.0625rem;
 }
 
+.summary,
+.facts {
+  /* For bright spots in the artwork that the backdrop's shading doesn't fully cover. */
+  text-shadow: 0 0 0.75rem var(--tint);
+}
+
+.clamped {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.more {
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 .facts {
   display: flex;
   flex-wrap: wrap;

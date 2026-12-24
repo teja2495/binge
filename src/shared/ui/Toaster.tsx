@@ -1,18 +1,20 @@
 import { useEffect } from 'react'
 import { Button } from './Button'
 import styles from './Toaster.module.css'
-import { dismissToast, useToastStore } from './toastStore'
+import { dismissToast, expireToast, useToastStore } from './toastStore'
 
 const VISIBLE_MS = 8_000
 
 export function Toaster() {
   const toast = useToastStore((state) => state.toast)
 
+  const id = toast?.id
+
   useEffect(() => {
-    if (!toast) return
-    const timer = setTimeout(dismissToast, VISIBLE_MS)
+    if (id === undefined) return
+    const timer = setTimeout(expireToast, VISIBLE_MS)
     return () => clearTimeout(timer)
-  }, [toast])
+  }, [id])
 
   return (
     <div className={styles.region} role="status">

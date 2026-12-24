@@ -19,7 +19,13 @@
       transparent 66%
     ),
     linear-gradient(180deg, color-mix(in srgb, var(--tint) 66%, transparent), transparent 20%),
-    linear-gradient(90deg, color-mix(in srgb, var(--tint) 66%, transparent), transparent 58%);
+    /* Measured from the text column, so it stays covered at any screen width. */
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--tint) 88%, transparent),
+      color-mix(in srgb, var(--tint) 78%, transparent) calc(var(--gutter) + 32rem),
+      transparent calc(var(--gutter) + 64rem)
+    );
 }
 
 .backdrop img {

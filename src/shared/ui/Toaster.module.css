@@ -47,12 +47,6 @@
   }
 }
 
-@media (max-width: 40rem) {
-  .region {
-    bottom: 5rem;
-  }
-}
-
 /* The toast is white, so its button is the page colour. */
 .toast .action,
 .toast .action:hover:not(:disabled) {

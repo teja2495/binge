@@ -1,7 +1,5 @@
 .episode {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.75rem;
+  display: grid;
   font-size: var(--size-lead);
 }
 
@@ -40,14 +38,13 @@
 }
 
 .rail li {
-  flex: 1 0 11.5rem;
-  max-width: 13rem;
+  flex: none;
+  width: clamp(9rem, 12vw, 11rem);
 }
 
 .rail button {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
   padding: 0;
   border: 0;
@@ -56,16 +53,16 @@
   text-align: left;
 }
 
-.still {
-  grid-column: 1 / -1;
+.poster {
+  position: relative;
   overflow: hidden;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 210 / 295;
   margin-bottom: 0.5rem;
   border-radius: var(--radius);
   background: var(--glass);
 }
 
-.still img {
+.poster img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -78,8 +75,16 @@
   opacity: 1;
 }
 
-.rail [aria-pressed='true'] .still {
+.rail [aria-pressed='true'] .poster {
   box-shadow: 0 0 0 2px var(--text);
+}
+
+.progress {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2rem 0.625rem 0.625rem;
+  /* Keeps the bar readable on a bright poster. */
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
 }
 
 .name {
@@ -89,18 +94,8 @@
   white-space: nowrap;
 }
 
-.count {
+.place {
   color: var(--muted);
   font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 40rem) {
-  .rail li {
-    flex-basis: 9.5rem;
-  }
-
-  .count {
-    grid-column: 1 / -1;
-  }
 }

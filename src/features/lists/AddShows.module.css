@@ -1,7 +1,8 @@
 .panel {
   display: grid;
   gap: 1.25rem;
-  width: min(44rem, 100%);
+  /* As wide as the Edit lists popup. */
+  width: min(58rem, 100%);
 }
 
 .panel > button {
@@ -9,20 +10,39 @@
 }
 
 .intro {
-  max-width: 34rem;
+  /* Wide enough for two lines, split evenly. */
+  max-width: 44rem;
+  text-wrap: balance;
   font-size: var(--size-lead);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  /* As tall as the Back button, so nothing moves when it appears. */
+  min-height: 2.25rem;
+}
+
+.step p {
+  color: var(--muted);
+  font-weight: 550;
 }
 
 .titles {
   width: 100%;
-  min-height: 9rem;
+  /* Fixed, so the buttons stay on screen however long the list is. */
+  height: clamp(9rem, 100dvh - 30rem, 27rem);
   padding: 1rem 1.375rem;
   border: 2px solid transparent;
   border-radius: 1.5rem;
   background: var(--glass);
   backdrop-filter: blur(18px);
   font-size: 1.25rem;
-  resize: vertical;
+  resize: none;
+  /* A slim bar with no track behind it, so the rounded corners stay clean. */
+  scrollbar-color: rgb(255 255 255 / 0.35) transparent;
+  scrollbar-width: thin;
 }
 
 .titles::placeholder {

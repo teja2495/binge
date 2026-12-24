@@ -1,12 +1,23 @@
-.section {
-  display: grid;
-  gap: 1rem;
-  max-width: 40rem;
-  margin-top: 4.5rem;
+.profile {
+  justify-self: end;
+  margin-right: -0.875rem;
 }
 
-.section p {
-  color: var(--muted);
+.trigger {
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 1.375rem;
+  background: none;
+  font-weight: 500;
+}
+
+.trigger:hover {
+  background: var(--panel);
+}
+
+.trigger:has(+ :popover-open) {
+  background: var(--glass);
 }
 
 .actions {
@@ -28,10 +39,6 @@
 .dialog[open] {
   display: grid;
   gap: 1rem;
-}
-
-.dialog p {
-  color: var(--text);
 }
 
 .dialog::backdrop {

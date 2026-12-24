@@ -1,0 +1,14 @@
+.badge {
+  /* Placed in the corner of the nearest positioned parent. */
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 1rem;
+  background: var(--text);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}

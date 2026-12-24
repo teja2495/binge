@@ -1,18 +1,13 @@
-import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { Link, Outlet, ScrollRestoration } from 'react-router'
+import { ProfileMenu } from '@/features/backup/ProfileMenu'
+import { EarlierPrompt } from '@/features/library/components/EarlierPrompt'
 import { useLibrarySync } from '@/features/library/useLibrarySync'
 import { QuickSearch } from '@/features/search/QuickSearch'
 import { Toaster } from '@/shared/ui/Toaster'
 import styles from './Layout.module.css'
 
-const LINKS = [
-  { to: '/search', label: 'Search' },
-  { to: '/library', label: 'Library' },
-  { to: '/profile', label: 'Profile' },
-]
-
 export function Layout() {
   useLibrarySync()
-  const { pathname } = useLocation()
 
   return (
     <div className={styles.app}>
@@ -23,15 +18,8 @@ export function Layout() {
         <Link to="/" className={styles.logo}>
           Binge
         </Link>
-        {/* The search page has its own, larger field. */}
-        {pathname !== '/search' && <QuickSearch />}
-        <nav className={styles.nav} aria-label="Main">
-          {LINKS.map(({ to, label }) => (
-            <NavLink key={to} to={to}>
-              {label}
-            </NavLink>
-          ))}
-        </nav>
+        <QuickSearch />
+        <ProfileMenu />
       </header>
       <main id="main" className={styles.main} tabIndex={-1}>
         <Outlet />
@@ -47,6 +35,7 @@ export function Layout() {
         </a>
         . Your library stays in this browser.
       </footer>
+      <EarlierPrompt />
       <Toaster />
       <ScrollRestoration />
     </div>

@@ -1,19 +1,19 @@
 import type { ComponentProps } from 'react'
-import { cx } from '@/shared/lib/cx'
 import styles from './SearchField.module.css'
 
-type SearchFieldProps = ComponentProps<'input'> & { isSmall?: boolean }
+export const SEARCH_FIELD_ID = 'search-shows'
 
-export function SearchField({ isSmall, ...props }: SearchFieldProps) {
+export function SearchField(props: ComponentProps<'input'>) {
   return (
     <input
+      id={SEARCH_FIELD_ID}
       type="search"
       name="q"
       aria-label="Search TV shows"
       placeholder="Search TV shows"
       autoComplete="off"
       spellCheck={false}
-      className={cx(styles.field, isSmall && styles.small)}
+      className={styles.field}
       {...props}
     />
   )

@@ -32,14 +32,14 @@
 }
 
 .small {
-  margin-left: -0.25rem;
+  margin-left: 0;
 }
 
 .small button {
-  width: 1.75rem;
-  height: 2rem;
+  width: 1.25rem;
+  height: 2.25rem;
 }
 
 .small svg {
-  width: 1.25rem;
+  width: 1.125rem;
 }

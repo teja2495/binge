@@ -127,3 +127,8 @@ button:disabled {
     transition: none !important;
   }
 }
+
+/* Replaces the blue of the browser, which clashes with the page colour. */
+::selection {
+  background: rgb(255 255 255 / 0.3);
+}

@@ -1,0 +1,69 @@
+.listHeader {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.listHeader h1 {
+  font-size: clamp(2.25rem, 4.5vw, 4rem);
+}
+
+.listHeader p {
+  color: var(--muted);
+  font-size: var(--size-lead);
+}
+
+.listSearch {
+  width: min(20rem, 100%);
+}
+
+.group + .group {
+  margin-top: 3.5rem;
+}
+
+.group h2 {
+  margin-bottom: 1.25rem;
+}
+
+.collapsed {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 3rem;
+}
+
+.collapsed:empty {
+  display: none;
+}
+
+.collapsed a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.125rem 1.375rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-decoration: none;
+  transition: background-color 150ms;
+}
+
+.collapsed a:hover {
+  background: var(--glass);
+}
+
+.collapsed span {
+  margin-left: auto;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* An arrow pointing right, since the list opens on its own page. */
+.collapsed a::after {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid currentcolor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}

@@ -1,13 +1,14 @@
 import { useId } from 'react'
 import type { Show } from '@/features/shows/types'
-import type { SavedShow } from '../model/types'
+import { Menu } from '@/shared/ui/Menu'
+import type { SavedShow, Shelf } from '../model/types'
 import { useShowActions } from '../useShowActions'
 import styles from './ShowMenu.module.css'
 
-/** The three dots on a card's poster. The browser handles opening, closing and Escape. */
-export function ShowMenu({ show }: { show: Show | SavedShow }) {
+/** The three dots on a card's poster. */
+export function ShowMenu({ show, shelf }: { show: Show | SavedShow; shelf: Shelf }) {
   const id = useId()
-  const { remove } = useShowActions(show)
+  const { removeFromList } = useShowActions(show)
 
   return (
     <>
@@ -23,11 +24,11 @@ export function ShowMenu({ show }: { show: Show | SavedShow }) {
           <circle cx="8" cy="13" r="1.5" />
         </svg>
       </button>
-      <div id={id} popover="auto" className={styles.menu}>
-        <button type="button" onClick={remove}>
+      <Menu id={id}>
+        <button type="button" onClick={() => removeFromList(shelf)}>
           Remove from List
         </button>
-      </div>
+      </Menu>
     </>
   )
 }

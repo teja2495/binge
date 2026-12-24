@@ -16,33 +16,15 @@ export const router = createBrowserRouter([
             lazy: async () => ({ Component: (await import('@/features/home/HomePage')).HomePage }),
           },
           {
-            path: 'search',
-            lazy: async () => ({
-              Component: (await import('@/features/search/SearchPage')).SearchPage,
-            }),
-          },
-          {
             path: 'add-watched',
             lazy: async () => ({
-              Component: (await import('@/features/add-watched/AddWatchedPage')).AddWatchedPage,
+              Component: (await import('@/features/lists/AddWatchedPage')).AddWatchedPage,
             }),
           },
           {
             path: 'shows/:showId',
             lazy: async () => ({
               Component: (await import('@/features/shows/ShowPage')).ShowPage,
-            }),
-          },
-          {
-            path: 'library',
-            lazy: async () => ({
-              Component: (await import('@/features/library/LibraryPage')).LibraryPage,
-            }),
-          },
-          {
-            path: 'profile',
-            lazy: async () => ({
-              Component: (await import('@/features/profile/ProfilePage')).ProfilePage,
             }),
           },
           { path: '*', Component: NotFound },

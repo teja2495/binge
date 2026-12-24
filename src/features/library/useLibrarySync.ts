@@ -10,7 +10,7 @@ const MAX_PER_VISIT = 25
 /** Leaves most of the rate limit free for whatever the person is doing. */
 const GAP_MS = 1_500
 
-/** Quietly checks started shows for new episodes, stalest first. */
+/** Quietly checks started shows for new episodes and whether they ended, stalest first. */
 export function useLibrarySync(): void {
   const queryClient = useQueryClient()
 
@@ -24,8 +24,7 @@ export function useLibrarySync(): void {
         .filter(
           (entry) =>
             entry.show.status !== 'Ended' &&
-            Object.keys(entry.watched).length > 0 &&
-            shelfOf(entry) !== 'stopped' &&
+            ['watching', 'watched'].includes(shelfOf(entry)) &&
             Date.now() - entry.syncedAt > STALE_AFTER_MS,
         )
         .sort((a, b) => a.syncedAt - b.syncedAt)
@@ -34,7 +33,9 @@ export function useLibrarySync(): void {
       for (const { show } of stale) {
         await sleep(GAP_MS, signal)
         try {
-          sync(show, await queryClient.fetchQuery(showQueries.episodes(show.id)))
+          const episodes = await queryClient.fetchQuery(showQueries.episodes(show.id))
+          // Fetched too, since a running show may have ended.
+          sync(await queryClient.fetchQuery(showQueries.detail(show.id)), episodes)
         } catch {
           // Offline or removed from TVmaze. The next visit tries again.
         }

@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { SearchLink } from '@/features/search/SearchLink'
 import { Button } from '@/shared/ui/Button'
 import { Message } from '@/shared/ui/Message'
 
@@ -17,7 +18,7 @@ export function NotFound() {
       <title>Page not found | Binge</title>
       <p>
         The address may be mistyped. <Link to="/">Go to the home page</Link> or{' '}
-        <Link to="/search">search for a show</Link>.
+        <SearchLink>search for a show</SearchLink>.
       </p>
     </Message>
   )

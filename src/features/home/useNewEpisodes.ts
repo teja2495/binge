@@ -6,14 +6,14 @@ import type { LibraryEntry, Shelf } from '@/features/library/model/types'
 import { showQueries } from '@/features/shows/queries'
 import { airingToday } from '@/features/shows/useToday'
 
-/** Shows in Continue Watching or the Watchlist with an episode out today. */
+/** Shows in In Progress or the Watchlist with an episode out today. */
 export function useNewEpisodes(shelves: Record<Shelf, LibraryEntry[]>) {
   const queryClient = useQueryClient()
-  const followed = [...shelves.watching, ...shelves.want]
+  const followed = [...new Set([...shelves.watching, ...shelves.want])]
   const hasShows = followed.length + shelves.watched.length > 0
   const { data, isError, refetch } = useQuery({ ...airingToday(), enabled: hasShows })
 
-  // A finished show that is back today belongs in Continue Watching once its episode airs.
+  // A finished show that is back today belongs in In Progress once its episode airs.
   // Checking it here moves it without waiting for the regular library sync.
   useEffect(() => {
     if (!data) return

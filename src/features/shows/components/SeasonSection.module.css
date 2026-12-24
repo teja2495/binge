@@ -45,8 +45,11 @@
   stroke-width: 2.25;
 }
 
-/* Keeps the button on the right when there is no count to push it there. */
-.header > button {
+/* Stays on the right when there is no count to push it there. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin-left: auto;
 }
 

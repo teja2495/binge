@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
+import { NewEpisodeBadge } from '@/features/library/components/NewEpisodeBadge'
 import { progressOf } from '@/features/library/model/entry'
 import type { LibraryEntry } from '@/features/library/model/types'
 import { useShowActions } from '@/features/library/useShowActions'
@@ -8,17 +9,19 @@ import { nextUnwatched } from '@/features/shows/episodes'
 import { showQueries } from '@/features/shows/queries'
 import type { Episode } from '@/features/shows/types'
 import { Button, ButtonLink } from '@/shared/ui/Button'
+import { Poster } from '@/shared/ui/Poster'
+import { ProgressBar } from '@/shared/ui/ProgressRun'
 import styles from './UpNext.module.css'
 
 const MAX_SHOWS = 8
 
 interface UpNextProps {
   entries: LibraryEntry[]
-  /** Lists the entries as Continue Watching. Off for the Watchlist, which has its own row. */
+  /** Lists the entries as In Progress. Off for the Watchlist, which has its own row. */
   isWatching?: boolean
 }
 
-/** One show leads the page. The Continue Watching rail below it switches to the others. */
+/** One show leads the page. The In Progress rail below it switches to the others. */
 export function UpNext({ entries, isWatching = false }: UpNextProps) {
   const [selectedId, setSelectedId] = useState<number | null>(null)
   const listed = entries.slice(0, MAX_SHOWS)
@@ -60,10 +63,10 @@ export function UpNext({ entries, isWatching = false }: UpNextProps) {
         <ButtonLink to={`/shows/${show.id}`}>All episodes</ButtonLink>
       </div>
       {isWatching && (
-        <section className={styles.watching} aria-label="Continue Watching">
+        <section className={styles.watching} aria-label="In Progress">
           <header>
-            <h2>Continue Watching</h2>
-            <ButtonLink variant="quiet" size="small" to="/library?list=watching">
+            <h2>In Progress</h2>
+            <ButtonLink variant="quiet" size="small" to="/?list=watching">
               See all {entries.length}
             </ButtonLink>
           </header>
@@ -83,9 +86,13 @@ export function UpNext({ entries, isWatching = false }: UpNextProps) {
   )
 }
 
-function describe({ season, number, runtime }: Episode): string {
-  return `Season ${season}, episode ${number}${runtime ? `, ${runtime} min` : ''}`
-}
+const twoDigits = (value: number | null) => String(value ?? 0).padStart(2, '0')
+
+const placeOf = ({ season, number }: Episode) =>
+  `Next: S${twoDigits(season)} E${twoDigits(number)}`
+
+const describe = (episode: Episode) =>
+  placeOf(episode) + (episode.runtime ? `, ${episode.runtime} min` : '')
 
 interface RailItemProps {
   entry: LibraryEntry
@@ -96,23 +103,25 @@ interface RailItemProps {
 function RailItem({ entry, isSelected, onSelect }: RailItemProps) {
   const { show } = entry
   const { data: episodes } = useQuery(showQueries.episodes(show.id))
-  const still = episodes && nextUnwatched(episodes, entry.watched)?.still
+  const next = episodes && nextUnwatched(episodes, entry.watched)
   const { watched, aired } = progressOf(entry)
 
   return (
     <li>
       <button type="button" aria-pressed={isSelected} onClick={onSelect}>
-        <span className={styles.still}>
-          {(still || (episodes && show.poster)) && (
-            <img src={still || show.poster!} alt="" decoding="async" />
+        <span className={styles.poster}>
+          {show.poster && <Poster src={show.poster} name="" />}
+          <NewEpisodeBadge entry={entry} />
+          {aired !== null && aired > 0 && (
+            <span className={styles.progress}>
+              <ProgressBar value={watched} max={aired} label={`${watched} of ${aired} episodes`} />
+            </span>
           )}
         </span>
         <span className={styles.name}>{show.name}</span>
-        {aired !== null && (
-          <span className={styles.count}>
-            {watched} of {aired}
-          </span>
-        )}
+        <span className={styles.place}>
+          {next ? placeOf(next) : episodes ? 'Up to date' : '\u00a0'}
+        </span>
       </button>
     </li>
   )

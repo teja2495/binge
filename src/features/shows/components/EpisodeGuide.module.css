@@ -3,3 +3,17 @@
   gap: 2.25rem;
   margin-top: 1.5rem;
 }
+
+.remembered {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  color: var(--muted);
+  font-size: var(--size-small);
+}
+
+.remembered button {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

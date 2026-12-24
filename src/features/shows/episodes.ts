@@ -7,11 +7,13 @@ export interface Season {
 
 export const isSpecial = (episode: Pick<Episode, 'number'>) => episode.number === null
 
+type AirDates = Pick<Episode, 'airdate' | 'airstamp'>
+
+/** In epoch milliseconds. NaN without any date. */
+export const airedAt = ({ airstamp, airdate }: AirDates) => Date.parse(airstamp ?? airdate ?? '')
+
 /** Episodes without any date count as unaired. */
-export function hasAired(episode: Pick<Episode, 'airdate' | 'airstamp'>, now = Date.now()) {
-  const date = episode.airstamp ?? episode.airdate
-  return date !== null && Date.parse(date) <= now
-}
+export const hasAired = (episode: AirDates, now = Date.now()) => airedAt(episode) <= now
 
 export const airedRegular = (episodes: Episode[], now = Date.now()) =>
   episodes.filter((episode) => !isSpecial(episode) && hasAired(episode, now))

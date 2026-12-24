@@ -1,8 +1,9 @@
 import { useCallback, useMemo, useState } from 'react'
-import { useLibraryEntry } from '@/features/library/model/store'
+import { useLibraryEntry, useLibraryStore } from '@/features/library/model/store'
 import { useShowActions } from '@/features/library/useShowActions'
+import { Button } from '@/shared/ui/Button'
 import { Message } from '@/shared/ui/Message'
-import { groupEpisodes, nextUnwatched } from '../episodes'
+import { groupEpisodes } from '../episodes'
 import type { Episode, Show } from '../types'
 import styles from './EpisodeGuide.module.css'
 import { SeasonSection } from './SeasonSection'
@@ -10,24 +11,17 @@ import { SeasonSection } from './SeasonSection'
 const NOTHING_WATCHED = {}
 const SPECIALS = 'specials'
 
-/** Up to this many episodes, every season starts open. */
-const OPEN_ALL_LIMIT = 80
-
 export function EpisodeGuide({ show, episodes }: { show: Show; episodes: Episode[] }) {
-  const watched = useLibraryEntry(show.id)?.watched ?? NOTHING_WATCHED
+  const entry = useLibraryEntry(show.id)
+  const watched = entry?.watched ?? NOTHING_WATCHED
+  const setEarlier = useLibraryStore((state) => state.setEarlier)
+  const changeTimesSeen = useLibraryStore((state) => state.changeTimesSeen)
   const actions = useShowActions(show)
   const { seasons, specials } = useMemo(() => groupEpisodes(episodes), [episodes])
 
-  // Long shows open only where the person left off. Closed seasons render no
-  // episodes, which keeps shows with thousands of them fast.
-  const [open, setOpen] = useState<ReadonlySet<number | string>>(
-    () =>
-      new Set(
-        episodes.length <= OPEN_ALL_LIMIT
-          ? [...seasons.map((season) => season.number), SPECIALS]
-          : [nextUnwatched(episodes, watched)?.season ?? seasons[0]?.number ?? SPECIALS],
-      ),
-  )
+  // Every season starts closed. Closed seasons render no episodes, which keeps shows
+  // with thousands of them fast.
+  const [open, setOpen] = useState<ReadonlySet<number | string>>(new Set())
 
   const toggleOpen = (key: number | string) =>
     setOpen((current) => {
@@ -72,6 +66,16 @@ export function EpisodeGuide({ show, episodes }: { show: Show; episodes: Episode
 
   return (
     <div className={styles.guide}>
+      {entry?.earlier && (
+        <p className={styles.remembered}>
+          {entry.earlier === 'mark'
+            ? 'Marking an episode also marks all previous ones.'
+            : 'Marking an episode leaves previous ones as they are.'}
+          <Button variant="quiet" size="small" onClick={() => setEarlier(show.id, null)}>
+            Ask me again
+          </Button>
+        </p>
+      )}
       {sections.map(({ key, title, label, episodes: list }) => (
         <SeasonSection
           key={key}
@@ -83,6 +87,13 @@ export function EpisodeGuide({ show, episodes }: { show: Show; episodes: Episode
           onToggleOpen={() => toggleOpen(key)}
           onToggleAll={(affected, isWatched) =>
             actions.setGroupWatched(label, affected, isWatched, episodes)
+          }
+          onChangeTimes={(affected, by) =>
+            changeTimesSeen(
+              show.id,
+              by,
+              affected.map((episode) => episode.id),
+            )
           }
           onToggleEpisode={toggleEpisode}
         />
