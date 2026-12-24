@@ -1,6 +1,7 @@
 import { ShowActions } from '@/features/library/components/ShowActions'
+import { StarRating } from '@/features/library/components/StarRating'
 import { useLibraryEntry } from '@/features/library/model/store'
-import { progressOf } from '@/features/library/model/entry'
+import { minutesOf, progressOf, timesSeen } from '@/features/library/model/entry'
 import { formatMinutes, formatYears } from '@/shared/lib/format'
 import type { Show } from '../types'
 import { Hero } from './Hero'
@@ -11,13 +12,13 @@ export function ShowHeader({ show }: { show: Show }) {
     ['Aired', formatYears(show.startYear, show.endYear, show.status)],
     ['Channel', show.channel],
     ['Episode length', show.runtime && `${show.runtime} min`],
-    ['Rating', show.rating && `${show.rating} / 10`],
+    ['TVmaze rating', show.rating && `${show.rating} / 10`],
     ['Genre', show.genres.join(', ')],
     ['Watched', useWatchedSoFar(show.id)],
   ].filter(([, value]) => value)
 
   return (
-    <Hero show={show} title={show.name} short>
+    <Hero show={show} title={show.name} size="short">
       {show.summary && <p className={styles.summary}>{show.summary}</p>}
       <dl className={styles.facts}>
         {facts.map(([label, value]) => (
@@ -27,6 +28,7 @@ export function ShowHeader({ show }: { show: Show }) {
           </div>
         ))}
       </dl>
+      <StarRating showId={show.id} />
       <ShowActions show={show} />
     </Hero>
   )
@@ -35,9 +37,8 @@ export function ShowHeader({ show }: { show: Show }) {
 /** "13 of 19 episodes, 10h 27m", or null before the first one. */
 function useWatchedSoFar(showId: number): string | null {
   const entry = useLibraryEntry(showId)
-  const seen = Object.values(entry?.watched ?? {})
-  if (!entry || seen.length === 0) return null
+  const times = entry ? timesSeen(entry) : 0
+  if (!entry || times === 0) return null
   const { watched, aired } = progressOf(entry)
-  const minutes = seen.reduce((sum, episode) => sum + episode.minutes, 0)
-  return `${watched} of ${aired ?? '?'} episodes, ${formatMinutes(minutes)}`
+  return `${watched} of ${aired ?? '?'} episodes, ${times > 1 ? `seen ${times} times, ` : ''}${formatMinutes(minutesOf(entry))}`
 }

@@ -1,5 +1,5 @@
 import { queryOptions } from '@tanstack/react-query'
-import { fetchArtwork, fetchEpisodes, fetchPopularOnDate, fetchShow, searchShows } from '@/api/tvmaze/endpoints'
+import { fetchArtwork, fetchEpisodes, fetchShow, fetchShowsOnDate, searchShows } from '@/api/tvmaze/endpoints'
 
 const HOUR = 60 * 60 * 1000
 
@@ -29,10 +29,10 @@ export const showQueries = {
       queryFn: ({ signal }) => fetchArtwork(id, signal),
       staleTime: 24 * HOUR,
     }),
-  popularOn: (date: string, country: string) =>
+  airingOn: (date: string, country: string) =>
     queryOptions({
       queryKey: ['shows', 'schedule', date, country],
-      queryFn: ({ signal }) => fetchPopularOnDate(date, country, signal),
+      queryFn: ({ signal }) => fetchShowsOnDate(date, country, signal),
       staleTime: HOUR,
     }),
 }

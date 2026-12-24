@@ -68,7 +68,7 @@
   .backdrop .poster {
     inset: calc(var(--header) + 1rem) var(--gutter) auto auto;
     width: auto;
-    height: 56%;
+    height: var(--poster-height, 56%);
     border-radius: var(--radius);
   }
 }

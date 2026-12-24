@@ -9,6 +9,12 @@
   font-size: 1.25rem;
 }
 
+.small {
+  min-height: 2.75rem;
+  padding: 0.25rem 1.25rem;
+  font-size: 1rem;
+}
+
 .field::placeholder {
   color: var(--muted);
   opacity: 1;

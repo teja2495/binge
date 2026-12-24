@@ -1,0 +1,23 @@
+.time {
+  container-type: inline-size;
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.total {
+  /* Shrinks to keep the whole time on one line. A character is just under 0.5em wide. */
+  font-size: min(clamp(3rem, 8.4vw, 9rem), 100cqi / (var(--characters) * 0.5));
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  color: var(--muted);
+  font-size: var(--size-lead);
+}

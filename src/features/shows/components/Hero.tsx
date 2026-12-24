@@ -8,16 +8,16 @@ interface HeroProps {
   /** Whose artwork fills the screen. */
   show: Pick<Show, 'id' | 'poster'> | undefined
   title: string
-  /** Shorter than the screen, so what follows peeks in. */
-  short?: boolean
+  /** Short lets what follows peek in. Compact is only as tall as its content. */
+  size: 'short' | 'compact'
   children: ReactNode
 }
 
 const LONG_TITLE = 20
 
-export function Hero({ show, title, short = false, children }: HeroProps) {
+export function Hero({ show, title, size, children }: HeroProps) {
   return (
-    <section className={cx(styles.hero, short && styles.short)}>
+    <section className={cx(styles.hero, styles[size])}>
       {show && <Backdrop show={show} />}
       <h1 className={cx(title.length > LONG_TITLE && styles.long)}>{title}</h1>
       {children}

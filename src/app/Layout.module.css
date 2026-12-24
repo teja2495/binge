@@ -26,14 +26,17 @@
   position: absolute;
   inset: 0 0 auto;
   z-index: 10;
-  display: flex;
+  display: grid;
+  /* Equal sides keep the search bar in the middle of the screen. */
+  grid-template-columns: 1fr minmax(0, 34rem) 1fr;
   align-items: center;
-  justify-content: space-between;
+  gap: 1.5rem;
   height: var(--header);
   padding-inline: var(--gutter);
 }
 
 .logo {
+  justify-self: start;
   font-size: 1.5rem;
   font-weight: 650;
   letter-spacing: -0.04em;
@@ -41,6 +44,8 @@
 }
 
 .nav {
+  grid-column: 3;
+  justify-self: end;
   display: flex;
   gap: 0.5rem;
   margin-right: -0.875rem;
@@ -80,7 +85,19 @@
   font-size: var(--size-small);
 }
 
+/* The search bar is always on screen here, so its page needs no link. */
+@media (min-width: 40.01rem) {
+  .nav a[href='/search'] {
+    display: none;
+  }
+}
+
 @media (max-width: 40rem) {
+  .header {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+  }
+
   .nav {
     position: fixed;
     inset: auto 0 0;

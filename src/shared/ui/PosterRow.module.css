@@ -43,3 +43,8 @@
   border-radius: var(--radius);
   background: var(--panel);
 }
+
+.empty {
+  max-width: 34rem;
+  color: var(--muted);
+}

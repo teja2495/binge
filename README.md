@@ -20,11 +20,12 @@ src/
   app/           Router, layout, providers
   api/tvmaze/    HTTP client, rate limiter, raw types, mapping to app types
   features/
-    home/        Up next, today's shows
-    search/      Search page
+    home/        Up next with Continue Watching, then Watchlist, new episodes, Finished and Stopped Watching rows, total time
+    add-watched/ First visit: turns a typed list like "Friends (3), Dark" into watched shows
+    search/      Header search with quick results, and the search page
     shows/       Show page, backdrop, episode guide, queries, episode rules
     library/     Saved shows: model (pure logic + store), actions, cards
-    profile/     Watch time, picture mosaic, genres
+    profile/     Watch time, genres
     backup/      Export and import
   shared/        UI pieces and helpers with no knowledge of features
   styles/        Design tokens and base styles
@@ -33,7 +34,8 @@ src/
 ## Rules worth keeping
 
 - **Raw TVmaze types stay in `api/`.** The rest of the app uses `Show` and `Episode`.
-- **Shelves are derived.** Watching and Watched come from the marked episodes (`library/model/entry.ts`) and are never stored.
+- **Shelves are derived.** Continue Watching and Finished Watching come from the marked episodes (`library/model/entry.ts`) and are never stored. Only `stopped` is, and marking another episode clears it.
+- **Rewatches** are a count on each watched episode (`times`). Always total time with `minutesOf`.
 - **Specials** add watch time but don't count towards finishing a show. Unaired episodes can't be marked.
 - **Change the library through `useShowActions`**, which handles undo.
 - **Changing what is saved?** Bump `version` in `library/model/store.ts` with a `migrate`, and `FILE_VERSION` in `backup/format.ts`.

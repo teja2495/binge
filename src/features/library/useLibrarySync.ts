@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { sleep } from '@/api/tvmaze/rateLimiter'
 import { showQueries } from '@/features/shows/queries'
+import { shelfOf } from './model/entry'
 import { useLibraryStore } from './model/store'
 
 const STALE_AFTER_MS = 12 * 60 * 60 * 1000
@@ -24,6 +25,7 @@ export function useLibrarySync(): void {
           (entry) =>
             entry.show.status !== 'Ended' &&
             Object.keys(entry.watched).length > 0 &&
+            shelfOf(entry) !== 'stopped' &&
             Date.now() - entry.syncedAt > STALE_AFTER_MS,
         )
         .sort((a, b) => a.syncedAt - b.syncedAt)

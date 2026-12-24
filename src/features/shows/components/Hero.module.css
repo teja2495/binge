@@ -5,7 +5,6 @@
   align-items: flex-start;
   gap: 1.375rem;
   /* Starts at the top of the screen, behind the header. */
-  min-height: 100svh;
   margin-top: calc((var(--header) + 1.5rem) * -1);
   padding-top: calc(var(--header) + 3rem);
   padding-bottom: 2rem;
@@ -13,6 +12,14 @@
 
 .short {
   min-height: 84svh;
+}
+
+.compact {
+  /* Keeps a portrait poster clear of the rows below. Read by Backdrop. */
+  --poster-height: 28%;
+
+  gap: 1.125rem;
+  padding-bottom: 0;
 }
 
 .hero h1 {
@@ -28,10 +35,13 @@
   line-height: 1;
 }
 
+.compact h1 {
+  font-size: clamp(2.5rem, 5.4vw, 5.5rem);
+  line-height: 1;
+}
+
 @media (max-width: 40rem) {
   .hero {
-    /* Room for the navigation along the bottom. */
-    min-height: calc(100svh - 4rem);
     padding-bottom: 1rem;
   }
 

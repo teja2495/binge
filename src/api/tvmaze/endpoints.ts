@@ -24,8 +24,8 @@ export async function fetchArtwork(showId: number, signal?: AbortSignal): Promis
   return toArtwork(await getJson<ImageDto[]>(`/shows/${showId}/images`, signal))
 }
 
-/** The most popular shows with an episode on TV or streaming on `date` (YYYY-MM-DD). */
-export async function fetchPopularOnDate(
+/** Every show with an episode on TV or streaming on `date` (YYYY-MM-DD), most popular first. */
+export async function fetchShowsOnDate(
   date: string,
   country: string,
   signal?: AbortSignal,
@@ -41,7 +41,7 @@ export async function fetchPopularOnDate(
   const byId = new Map<number, Show>()
   for (const item of loaded.flatMap((result) => result.value)) {
     const dto = item.show ?? item._embedded?.show
-    if (dto?.image && dto.type !== 'News') byId.set(dto.id, toShow(dto))
+    if (dto) byId.set(dto.id, toShow(dto))
   }
   return [...byId.values()].sort((a, b) => b.popularity - a.popularity)
 }

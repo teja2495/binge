@@ -11,13 +11,13 @@ interface ShowActionsProps {
   size?: 'regular' | 'small'
 }
 
-/** The Want to watch and Watched buttons, used on cards and on the show page. */
+/** The buttons that move a show between lists, used on cards and on the show page. */
 export function ShowActions({ show, size = 'regular' }: ShowActionsProps) {
   const entry = useLibraryEntry(show.id)
   const actions = useShowActions(show)
   const shelf = entry && shelfOf(entry)
   const isWatched = shelf === 'watched'
-  const isStarted = isWatched || shelf === 'watching'
+  const isStarted = isWatched || shelf === 'watching' || shelf === 'stopped'
 
   return (
     <div className={styles.actions} role="group" aria-label={`Save ${show.name}`}>
@@ -27,7 +27,7 @@ export function ShowActions({ show, size = 'regular' }: ShowActionsProps) {
           aria-pressed={shelf === 'want'}
           onClick={() => actions.setWanted(shelf !== 'want')}
         >
-          Want to watch
+          Watchlist
         </Button>
       )}
       <Button
@@ -37,8 +37,13 @@ export function ShowActions({ show, size = 'regular' }: ShowActionsProps) {
         disabled={actions.isPending}
         onClick={() => (isWatched ? actions.clearWatched() : void actions.markShowWatched())}
       >
-        {shelf === 'watching' ? 'Mark all as watched' : 'Watched'}
+        {isStarted && !isWatched ? 'Mark all as watched' : 'Watched'}
       </Button>
+      {isStarted && !isWatched && (
+        <Button size={size} onClick={() => actions.setStopped(shelf !== 'stopped')}>
+          {shelf === 'stopped' ? 'Resume watching' : 'Stop watching'}
+        </Button>
+      )}
       {size === 'regular' && isStarted && (
         <Button variant="quiet" onClick={actions.remove}>
           Remove from library

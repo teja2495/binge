@@ -24,7 +24,13 @@ export function useShowActions(show: Show | SavedShow) {
   function setWanted(wanted: boolean) {
     const notify = undoable()
     useLibraryStore.getState().setWanted(show, wanted)
-    notify(wanted ? `Added ${show.name} to Want to watch` : `Removed ${show.name}`)
+    notify(wanted ? `Added ${show.name} to your watchlist` : `Removed ${show.name}`)
+  }
+
+  function setStopped(stopped: boolean) {
+    const notify = undoable()
+    useLibraryStore.getState().setStopped(show.id, stopped)
+    notify(`Moved ${show.name} to ${stopped ? 'Stopped Watching' : 'Continue Watching'}`)
   }
 
   async function markShowWatched() {
@@ -85,6 +91,7 @@ export function useShowActions(show: Show | SavedShow) {
   return {
     isPending,
     setWanted,
+    setStopped,
     markShowWatched,
     clearWatched,
     remove,

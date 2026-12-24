@@ -31,3 +31,12 @@ it('merges libraries without losing episodes', () => {
   const merged = mergeLibraries({ 1: entryWith(1) }, { 1: entryWith(2) })
   expect(Object.keys(merged[1]!.watched)).toEqual(['1', '2'])
 })
+
+it('reads version 1 files, which had no times seen, ratings or stopped shows', () => {
+  const backup = createBackup('Sam', { 1: entryWith(1) })
+  const old = JSON.parse(JSON.stringify({ ...backup, version: 1 }))
+  delete old.library[1].watched[1].times
+  delete old.library[1].stopped
+  delete old.library[1].rating
+  expect(parseBackup(JSON.stringify(old))).toEqual(backup)
+})

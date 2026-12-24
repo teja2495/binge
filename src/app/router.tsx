@@ -22,6 +22,12 @@ export const router = createBrowserRouter([
             }),
           },
           {
+            path: 'add-watched',
+            lazy: async () => ({
+              Component: (await import('@/features/add-watched/AddWatchedPage')).AddWatchedPage,
+            }),
+          },
+          {
             path: 'shows/:showId',
             lazy: async () => ({
               Component: (await import('@/features/shows/ShowPage')).ShowPage,

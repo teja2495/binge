@@ -12,8 +12,14 @@ import styles from './UpNext.module.css'
 
 const MAX_SHOWS = 8
 
-/** One show fills the screen. The rail below it switches to the others. */
-export function UpNext({ entries }: { entries: LibraryEntry[] }) {
+interface UpNextProps {
+  entries: LibraryEntry[]
+  /** Lists the entries as Continue Watching. Off for the Watchlist, which has its own row. */
+  isWatching?: boolean
+}
+
+/** One show leads the page. The Continue Watching rail below it switches to the others. */
+export function UpNext({ entries, isWatching = false }: UpNextProps) {
   const [selectedId, setSelectedId] = useState<number | null>(null)
   const listed = entries.slice(0, MAX_SHOWS)
   const selected = listed.find((entry) => entry.show.id === selectedId) ?? listed[0]!
@@ -24,7 +30,7 @@ export function UpNext({ entries }: { entries: LibraryEntry[] }) {
   const next = episodes && nextUnwatched(episodes, selected.watched)
 
   return (
-    <Hero show={show} title={show.name}>
+    <Hero show={show} title={show.name} size="compact">
       <p className={styles.episode}>
         {next ? (
           <>
@@ -53,17 +59,25 @@ export function UpNext({ entries }: { entries: LibraryEntry[] }) {
         </Button>
         <ButtonLink to={`/shows/${show.id}`}>All episodes</ButtonLink>
       </div>
-      {listed.length > 1 && (
-        <ul className={styles.rail} aria-label="Up next">
-          {listed.map((entry) => (
-            <RailItem
-              key={entry.show.id}
-              entry={entry}
-              isSelected={entry === selected}
-              onSelect={() => setSelectedId(entry.show.id)}
-            />
-          ))}
-        </ul>
+      {isWatching && (
+        <section className={styles.watching} aria-label="Continue Watching">
+          <header>
+            <h2>Continue Watching</h2>
+            <ButtonLink variant="quiet" size="small" to="/library?list=watching">
+              See all {entries.length}
+            </ButtonLink>
+          </header>
+          <ul className={styles.rail}>
+            {listed.map((entry) => (
+              <RailItem
+                key={entry.show.id}
+                entry={entry}
+                isSelected={entry === selected}
+                onSelect={() => setSelectedId(entry.show.id)}
+              />
+            ))}
+          </ul>
+        </section>
       )}
     </Hero>
   )

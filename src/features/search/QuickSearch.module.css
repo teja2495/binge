@@ -1,0 +1,112 @@
+.search {
+  position: relative;
+  min-width: 0;
+}
+
+.popup {
+  position: absolute;
+  inset: calc(100% + 0.5rem) 0 auto;
+  max-height: calc(100svh - var(--header) - 1rem);
+  padding: 0.5rem;
+  overflow-y: auto;
+  border-radius: 1.25rem;
+  /* Solid, so the page behind never shows through the text. */
+  background: color-mix(in srgb, var(--tint) 88%, white);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.5);
+}
+
+.popup p {
+  padding: 0.75rem;
+  color: var(--muted);
+}
+
+.popup a {
+  border-radius: 0.875rem;
+  text-decoration: none;
+}
+
+.popup a:hover,
+.popup a:focus-visible {
+  background: var(--glass);
+}
+
+.popup a:focus-visible {
+  outline-offset: -2px;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.result {
+  /* The buttons move to their own line when the name would get less than this. */
+  flex: 1 1 14rem;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.5rem;
+}
+
+.poster {
+  flex: none;
+  width: 2.5rem;
+  aspect-ratio: 210 / 295;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.text {
+  display: grid;
+  min-width: 0;
+}
+
+.text > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text strong {
+  font-weight: 550;
+}
+
+.text span {
+  color: var(--muted);
+  font-size: var(--size-small);
+}
+
+.all {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+/* Room for the names beside the buttons. */
+@media (min-width: 64rem) {
+  .popup {
+    inset-inline: -4rem;
+  }
+}
+
+/* Phones have little room beside the logo, so results use the full width. */
+@media (max-width: 40rem) {
+  .popup {
+    position: fixed;
+    inset: calc(var(--header) - 0.25rem) 0.75rem auto;
+    /* Stays clear of the navigation along the bottom. */
+    max-height: calc(100dvh - var(--header) - 5rem);
+  }
+}

@@ -30,10 +30,18 @@ export function SeasonSection({
   const aired = episodes.filter((episode) => hasAired(episode))
   const seen = aired.filter((episode) => episode.id in watched).length
   const isComplete = aired.length > 0 && seen === aired.length
+  // A season still airing keeps its count, even when it's all caught up.
+  const isFinished = isComplete && aired.length === episodes.length
 
   return (
     <section className={styles.season}>
       <header className={styles.header}>
+        {isFinished && (
+          <svg className={styles.check} viewBox="0 0 24 24" role="img" aria-label="Watched">
+            <circle cx="12" cy="12" r="12" />
+            <path d="m7 12.5 3.5 3.5L17 9" />
+          </svg>
+        )}
         <h2>
           <button type="button" aria-expanded={isOpen} onClick={onToggleOpen}>
             {title}
@@ -42,14 +50,20 @@ export function SeasonSection({
             </svg>
           </button>
         </h2>
-        <span className={styles.count}>
-          {aired.length > 0
-            ? `${seen} of ${aired.length} watched`
-            : `${plural(episodes.length, 'episode')}, not aired yet`}
-        </span>
+        {!isFinished && (
+          <span className={styles.count}>
+            {aired.length > 0
+              ? `${seen} of ${aired.length} watched`
+              : `${plural(episodes.length, 'episode')}, not aired yet`}
+          </span>
+        )}
         {aired.length > 0 && (
-          <Button size="small" onClick={() => onToggleAll(aired, !isComplete)}>
-            {isComplete ? `Clear ${label}` : `Mark ${label} as watched`}
+          <Button
+            size="small"
+            aria-label={isComplete ? `Mark as Not Watched: ${label}` : undefined}
+            onClick={() => onToggleAll(aired, !isComplete)}
+          >
+            {isComplete ? 'Mark as Not Watched' : `Mark ${label} as watched`}
           </Button>
         )}
       </header>

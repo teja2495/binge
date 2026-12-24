@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { createEntry, setEpisodesWatched, setWanted, syncEntry } from '@/features/library/model/entry'
-import { formatMinutes, splitMinutes } from '@/shared/lib/format'
+import { exactUnits, formatMinutes, splitMinutes } from '@/shared/lib/format'
 import { makeEpisode, makeShow, NOW } from '@/test/fixtures'
 import { computeStats } from './stats'
 
@@ -23,4 +23,7 @@ it('formats durations', () => {
   expect(splitMinutes(1440 + 125)).toEqual({ days: 1, hours: 2, minutes: 5 })
   expect(formatMinutes(1565)).toBe('1d 2h')
   expect(formatMinutes(0)).toBe('0m')
+  expect(exactUnits(102 * 1440 + 653)).toEqual([[3, 'month'], [12, 'day'], [10, 'hour'], [53, 'minute']])
+  expect(exactUnits(0)).toEqual([[0, 'minute']])
+  expect(exactUnits(400 * 1440 + 653)).toEqual([[1, 'year'], [1, 'month'], [5, 'day'], [10, 'hour'], [53, 'minute']])
 })

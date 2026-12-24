@@ -15,11 +15,24 @@
   gap: 0.625rem;
 }
 
+.watching {
+  align-self: stretch;
+  /* Lets the rail scroll instead of widening the page. */
+  min-width: 0;
+}
+
+.watching header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.25rem;
+  margin-bottom: 0.5rem;
+}
+
 .rail {
   display: flex;
   gap: 0.875rem;
-  align-self: stretch;
-  margin: 1.25rem calc(var(--gutter) * -1) 0;
+  margin-inline: calc(var(--gutter) * -1);
   padding: 4px var(--gutter) 0.5rem;
   overflow-x: auto;
   scroll-padding-inline: var(--gutter);
@@ -28,7 +41,7 @@
 
 .rail li {
   flex: 1 0 11.5rem;
-  max-width: 19rem;
+  max-width: 13rem;
 }
 
 .rail button {
@@ -83,10 +96,6 @@
 }
 
 @media (max-width: 40rem) {
-  .rail {
-    margin-top: 0.25rem;
-  }
-
   .rail li {
     flex-basis: 9.5rem;
   }

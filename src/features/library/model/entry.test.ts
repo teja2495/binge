@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { makeEpisode, makeShow, NOW } from '@/test/fixtures'
 import {
-  createEntry, mergeEntries, progressOf, setEpisodesWatched, setWanted, shelfOf, syncEntry,
+  createEntry, mergeEntries, minutesOf, progressOf, setEpisodesWatched, setTimesSeen,
+  setWanted, shelfOf, syncEntry, timesSeen,
 } from './entry'
 
 const show = makeShow()
@@ -51,4 +52,29 @@ it('merging keeps watched episodes from both sides', () => {
   const merged = mergeEntries(watch([1]), setWanted(watch([2]), true)!)
   expect(Object.keys(merged.watched)).toEqual(['1', '2'])
   expect(merged.wanted).toBe(true)
+})
+
+it('counts rewatches in the time, but not for episodes marked later', () => {
+  const twice = setTimesSeen(watch([1]), 2)
+  expect(minutesOf(twice)).toBe(120)
+  const more = watch([1, 2], twice)
+  expect(minutesOf(more)).toBe(180)
+  expect(timesSeen(more)).toBe(2)
+  expect(timesSeen(mergeEntries(watch([1]), twice))).toBe(2)
+})
+
+it('stops a show part way, and picks it up again with the next episode', () => {
+  const stopped = { ...watch([1]), stopped: true }
+  expect(shelfOf(stopped)).toBe('stopped')
+  expect(shelfOf(setEpisodesWatched(stopped, [episodes[3]!], false, NOW)!)).toBe('stopped')
+  const finished = watch([2], stopped)
+  expect(shelfOf(finished)).toBe('watched')
+  expect(finished.stopped).toBe(false)
+})
+
+it('merging keeps the rating and the state of the started copy', () => {
+  const theirs = { ...watch([1]), stopped: true, rating: 4 }
+  const merged = mergeEntries(setWanted(fresh(), true)!, theirs)
+  expect(merged).toMatchObject({ stopped: true, rating: 4 })
+  expect(mergeEntries({ ...watch([1]), rating: 2 }, theirs)).toMatchObject({ stopped: false, rating: 2 })
 })
