@@ -27,8 +27,15 @@
   --size-heading: 1.625rem;
   --size-title: clamp(2.75rem, 6vw, 5.5rem);
 
-  --gutter: clamp(1rem, 4vw, 5rem);
-  --header: 5rem;
+  /* The insets keep content clear of a phone's notch, status bar and home indicator. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --gutter: max(
+    clamp(1rem, 4vw, 5rem),
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
+  --header: calc(5rem + var(--safe-top));
   --radius: 10px;
 
   transition: --tint 900ms ease-out;
@@ -107,6 +114,8 @@ textarea {
 
 button {
   cursor: pointer;
+  /* Tapping quickly, as on a counter, never zooms the page. */
+  touch-action: manipulation;
 }
 
 button:disabled {

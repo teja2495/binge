@@ -12,6 +12,7 @@ export function SearchField(props: ComponentProps<'input'>) {
       aria-label="Search TV shows"
       placeholder="Search TV shows"
       autoComplete="off"
+      enterKeyHint="search"
       spellCheck={false}
       className={styles.field}
       {...props}

@@ -33,6 +33,7 @@
   margin-inline: calc(var(--gutter) * -1);
   padding: 4px var(--gutter) 0.5rem;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-padding-inline: var(--gutter);
   scrollbar-width: none;
 }

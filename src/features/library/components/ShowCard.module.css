@@ -55,3 +55,9 @@
   color: var(--muted);
   font-size: var(--size-small);
 }
+
+@media (max-width: 40rem) {
+  .grid {
+    gap: 1.75rem 0.875rem;
+  }
+}

@@ -1,6 +1,6 @@
 .region {
   position: fixed;
-  inset: auto 1rem 1.25rem;
+  inset: auto var(--gutter) calc(1.25rem + var(--safe-bottom));
   z-index: 20;
   display: grid;
   justify-items: center;
@@ -52,4 +52,12 @@
 .toast .action:hover:not(:disabled) {
   background: var(--ink);
   color: var(--text);
+}
+
+/* Large enough for a thumb. */
+@media (pointer: coarse) {
+  .close {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }

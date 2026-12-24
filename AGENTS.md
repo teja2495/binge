@@ -28,7 +28,8 @@ src/
     shows/       Show page, backdrop, episode guide, queries, episode rules
     library/     Saved shows: model (pure logic + store), actions, cards
     profile/     Watch time, name and onboarding state
-    backup/      Profile menu: export, import and reset
+    backup/      Profile menu: export, import, install and reset
+    install/     Installing as an app, and the service worker that opens it offline
   shared/        UI pieces and helpers with no knowledge of features
   styles/        Design tokens and base styles
   test/          Fixtures for tests
@@ -56,7 +57,13 @@ Import across folders with the `@/` alias for `src/`. Styles are CSS modules nex
 
 - **Page colour comes from artwork.** `shared/lib/tint.ts` picks it and sets `--tint`; `styles/global.css` derives the other surfaces from it.
 - **Small poster first.** TVmaze only has full-size backgrounds, so `Backdrop` shows the poster until the large picture arrives.
+- **Phones are first-class.** Use `--gutter`, `--header`, `--safe-top` and `--safe-bottom` to stay clear of the notch. Controls are at least 2.75rem under `pointer: coarse`, and hover-only styles go inside `@media (hover: hover)`.
 - **Keep the TVmaze credit** in the footer. Its CC BY-SA license requires it.
+
+### Installed app
+
+- **The service worker only exists in builds.** `vite.config.ts` writes `/sw.js` from `install/serviceWorker.js`. Test it with `npm run build && npm run preview`.
+- **It saves the app's own files, never TVmaze's.** A new version takes over once every open window is closed.
 
 ## Publishing
 

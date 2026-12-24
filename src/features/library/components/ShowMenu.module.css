@@ -25,3 +25,19 @@
     opacity: 0;
   }
 }
+
+/* A larger area to tap, growing away from the stars beside it. */
+@media (pointer: coarse) {
+  .trigger::after {
+    content: '';
+    position: absolute;
+    inset: -0.5rem -0.5rem -0.5rem 0;
+  }
+}
+
+@media (max-width: 24rem) {
+  .trigger {
+    top: 0.25rem;
+    right: 0.25rem;
+  }
+}

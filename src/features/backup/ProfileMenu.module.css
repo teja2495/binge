@@ -34,6 +34,7 @@
   border-radius: 18px;
   background: color-mix(in srgb, var(--tint), white 10%);
   color: var(--text);
+  overscroll-behavior: contain;
 }
 
 .dialog[open] {
@@ -43,4 +44,10 @@
 
 .dialog::backdrop {
   background: rgb(0 0 0 / 0.65);
+}
+
+@media (max-width: 40rem) {
+  .dialog {
+    padding: 1.25rem;
+  }
 }

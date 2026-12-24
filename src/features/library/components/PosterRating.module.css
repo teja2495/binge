@@ -47,3 +47,12 @@
     display: none;
   }
 }
+
+/* The narrowest posters only just fit the stars and the menu side by side. */
+@media (max-width: 24rem) {
+  .badge,
+  .stars {
+    top: 0.25rem;
+    left: 0.25rem;
+  }
+}

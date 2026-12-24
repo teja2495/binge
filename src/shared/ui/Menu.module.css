@@ -37,3 +37,10 @@
 .menu button:focus-visible {
   outline-color: var(--ink);
 }
+
+/* Large enough for a thumb. */
+@media (pointer: coarse) {
+  .menu button {
+    min-height: 2.75rem;
+  }
+}

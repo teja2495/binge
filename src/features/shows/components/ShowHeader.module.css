@@ -47,3 +47,10 @@
     order: 1;
   }
 }
+
+/* Large enough for a thumb. */
+@media (pointer: coarse) {
+  .more {
+    min-height: 2.75rem;
+  }
+}

@@ -50,3 +50,17 @@ export function tintOfImage(image: HTMLImageElement): string | null {
     return null
   }
 }
+
+let defaultThemeColor: string | undefined
+
+/** Colours the page, and the phone's status bar with it. Null goes back to the usual colour. */
+export function setPageTint(tint: string | null): void {
+  const { style } = document.documentElement
+  if (tint) style.setProperty('--tint', tint)
+  else style.removeProperty('--tint')
+
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+  if (!meta) return
+  defaultThemeColor ??= meta.content
+  meta.content = tint ?? defaultThemeColor
+}

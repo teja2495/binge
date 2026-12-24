@@ -60,8 +60,11 @@
   width: 1rem;
 }
 
-.picture:hover :enabled ~ .tick {
-  color: var(--text);
+/* A tap leaves touch screens hovering, so an episode just unmarked would still look ticked. */
+@media (hover: hover) {
+  .picture:hover :enabled ~ .tick {
+    color: var(--text);
+  }
 }
 
 .picture :checked ~ .tick,

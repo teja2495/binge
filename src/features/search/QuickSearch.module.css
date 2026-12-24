@@ -9,6 +9,7 @@
   max-height: calc(100svh - var(--header) - 1rem);
   padding: 0.5rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
   border-radius: 1.25rem;
   /* Solid, so the page behind never shows through the text. */
   background: color-mix(in srgb, var(--tint) 65%, black);
@@ -134,5 +135,18 @@
     position: fixed;
     inset: calc(var(--header) - 0.25rem) 0.75rem auto;
     max-height: calc(100dvh - var(--header) - 0.5rem);
+  }
+}
+
+/* Large enough for a thumb. */
+@media (pointer: coarse) {
+  .action {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .actions {
+    gap: 0;
+    padding-inline: 0 0.25rem;
   }
 }

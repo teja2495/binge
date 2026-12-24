@@ -12,12 +12,21 @@ There is no account and no backend. Your library is saved in your browser, and y
 - **New episode labels** when a show you were caught up with airs something new.
 - **Ratings, rewatches and total watch time.**
 - **Export, import and reset** from the Profile menu.
+- **Installs as an app** on phones and computers, and opens without a connection.
 
 ## Your data
 
 Your library is kept in this browser's local storage, so clearing site data deletes it. Export your profile now and then to keep a copy.
 
 Searches and show lookups go directly from your browser to the TVmaze API. Pictures come from TVmaze too.
+
+## Install it
+
+Choose **Install app** in the Profile menu. It appears when your browser supports it. On a Mac in Safari, use File > Add to Dock instead.
+
+On iPhone and iPad, the installed app keeps a separate library from the browser. Export your profile in the browser and import it in the app to move it over.
+
+Without a connection you can open your library, but searching and loading episodes need one.
 
 ## Run it locally
 
@@ -39,7 +48,7 @@ npm run dev      # http://localhost:5180
 
 ## Hosting
 
-Serve `dist/` from the root of a domain, and return `index.html` for unknown paths so links like `/shows/82` work.
+Serve `dist/` from the root of a domain, and return `index.html` for unknown paths so links like `/shows/82` work. Installing and offline use need HTTPS. Serve `sw.js` without long-term caching, so updates arrive.
 
 ## Built with
 

@@ -1,5 +1,6 @@
 import { useId, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { needsManualInstall, promptInstall, useInstallStore } from '@/features/install/installStore'
 import { useLibraryStore } from '@/features/library/model/store'
 import { EditLists } from '@/features/lists/EditLists'
 import { plural } from '@/shared/lib/format'
@@ -17,9 +18,12 @@ export function ProfileMenu() {
   const fileInput = useRef<HTMLInputElement>(null)
   const importDialog = useRef<HTMLDialogElement>(null)
   const resetDialog = useRef<HTMLDialogElement>(null)
+  const installDialog = useRef<HTMLDialogElement>(null)
   const cancelReset = useRef<HTMLButtonElement>(null)
   const [isEditing, setEditing] = useState(false)
   const [pending, setPending] = useState<Backup | null>(null)
+  const canPrompt = useInstallStore((state) => state.promptEvent !== null)
+  const [isManualInstall] = useState(needsManualInstall)
 
   function apply(backup: Backup, mode: ImportMode) {
     const undo = importBackup(backup, mode)
@@ -76,6 +80,14 @@ export function ProfileMenu() {
         <button {...closesMenu} onClick={() => void exportProfile()}>
           Export
         </button>
+        {(canPrompt || isManualInstall) && (
+          <button
+            {...closesMenu}
+            onClick={() => (canPrompt ? promptInstall() : installDialog.current?.showModal())}
+          >
+            Install app
+          </button>
+        )}
         <button {...closesMenu} onClick={openReset}>
           Reset
         </button>
@@ -120,6 +132,21 @@ export function ProfileMenu() {
             </div>
           </>
         )}
+      </dialog>
+
+      <dialog ref={installDialog} className={styles.dialog} aria-labelledby="install-title">
+        <h2 id="install-title">Install Binge</h2>
+        <p>Open your browser's Share menu and choose Add to Home Screen.</p>
+        <p>
+          The installed app keeps its own library. To bring this one along, export your profile
+          first, then choose Import from the Profile menu in the app.
+        </p>
+        <div className={styles.actions}>
+          <Button variant="primary" onClick={() => installDialog.current?.close()}>
+            Got it
+          </Button>
+          <Button onClick={() => void exportProfile()}>Export profile</Button>
+        </div>
       </dialog>
 
       <dialog

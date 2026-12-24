@@ -48,3 +48,11 @@
 .small output {
   min-width: 7.25rem;
 }
+
+/* Large enough for a thumb. */
+@media (pointer: coarse) {
+  .small button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}

@@ -17,6 +17,7 @@
   margin-inline: calc(var(--gutter) * -1);
   padding: 4px var(--gutter) 1rem;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-padding-inline: var(--gutter);
   scroll-snap-type: x proximity;
   scrollbar-width: none;
@@ -34,8 +35,10 @@
   transition: opacity 200ms;
 }
 
-.row:hover a:not(:hover) {
-  opacity: 0.7;
+@media (hover: hover) {
+  .row:hover a:not(:hover) {
+    opacity: 0.7;
+  }
 }
 
 .placeholder {

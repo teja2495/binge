@@ -43,3 +43,9 @@
 .small svg {
   width: 1.125rem;
 }
+
+@media (max-width: 22rem) {
+  .small button {
+    width: 1.0625rem;
+  }
+}

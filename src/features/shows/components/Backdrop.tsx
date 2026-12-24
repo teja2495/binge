@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { cx } from '@/shared/lib/cx'
-import { tintOfImage } from '@/shared/lib/tint'
+import { setPageTint, tintOfImage } from '@/shared/lib/tint'
 import { showQueries } from '../queries'
 import type { Show } from '../types'
 import styles from './Backdrop.module.css'
@@ -10,12 +10,7 @@ type BackdropShow = Pick<Show, 'id' | 'poster'>
 
 /** Fills the screen with a show's artwork and turns the page its colour. */
 export function Backdrop({ show }: { show: BackdropShow }) {
-  useEffect(
-    () => () => {
-      document.documentElement.style.removeProperty('--tint')
-    },
-    [],
-  )
+  useEffect(() => () => setPageTint(null), [])
   return (
     <div className={styles.backdrop} aria-hidden="true">
       <Picture key={show.id} show={show} />
@@ -37,7 +32,7 @@ function Picture({ show }: { show: BackdropShow }) {
     if (hasFinalTint.current && !isFinal) return
     hasFinalTint.current = isFinal
     const tint = tintOfImage(image)
-    if (tint) document.documentElement.style.setProperty('--tint', tint)
+    if (tint) setPageTint(tint)
   }
 
   // crossOrigin lets tintOfImage read the pixels.
