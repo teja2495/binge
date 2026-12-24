@@ -58,11 +58,8 @@ Import across folders with the `@/` alias for `src/`. Styles are CSS modules nex
 - **Small poster first.** TVmaze only has full-size backgrounds, so `Backdrop` shows the poster until the large picture arrives.
 - **Keep the TVmaze credit** in the footer. Its CC BY-SA license requires it.
 
-## Deployment
+## Publishing
 
-A push to `main` runs `.github/workflows/deploy.yml`, which tests, builds and publishes to https://teja2495.github.io/binge/. So **pushing to `main` releases to users.**
-
-- The site lives under `/binge/`, while development runs at `/`. The workflow passes `--base`, and the router reads it from `import.meta.env.BASE_URL`. Never hard-code a path from the root: use router links, imported assets or `BASE_URL`.
-- GitHub Pages has no rewrites, so the workflow copies `index.html` to `404.html` to make links like `/binge/shows/82` open the app.
+The app isn't deployed anywhere. Don't add a deployment, GitHub Pages included, unless asked.
 
 The repository is public. Never commit secrets, personal details or a real exported profile (`binge-profile-*.json`).

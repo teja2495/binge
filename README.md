@@ -2,8 +2,6 @@
 
 Track the TV shows and episodes you watch, right in your browser.
 
-**[Open Binge](https://teja2495.github.io/binge/)**
-
 There is no account and no backend. Your library is saved in your browser, and you can export it to a file and import it again on another device.
 
 ## Features
@@ -23,7 +21,7 @@ Searches and show lookups go directly from your browser to the TVmaze API. Pictu
 
 ## Run it locally
 
-You need a current version of [Node.js](https://nodejs.org) (CI uses 24). No API key is needed.
+You need a current version of [Node.js](https://nodejs.org). No API key is needed.
 
 ```bash
 git clone https://github.com/teja2495/binge.git
@@ -41,9 +39,7 @@ npm run dev      # http://localhost:5180
 
 ## Hosting
 
-Every push to `main` is tested, built and published to GitHub Pages by [`deploy.yml`](.github/workflows/deploy.yml).
-
-To host it elsewhere, serve `dist/` and return `index.html` for unknown paths, so links like `/shows/82` work. If the site isn't at the root of its domain, build with its path: `npm run build -- --base=/my-path/`.
+Serve `dist/` from the root of a domain, and return `index.html` for unknown paths so links like `/shows/82` work.
 
 ## Built with
 
