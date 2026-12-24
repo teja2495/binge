@@ -31,13 +31,13 @@ export function ShowMenu({ show, shelf }: { show: Show | SavedShow; shelf: Shelf
         </svg>
       </button>
       <Menu id={id}>
-        {/* Cards in In Progress have these as buttons. */}
+        {/* In Progress leaves this to the show page. */}
         {shelf !== 'watching' && current !== 'watched' && (
           <button {...closesMenu} disabled={isPending} onClick={() => void markShowWatched()}>
             {isStarted ? 'Mark all as watched' : 'Mark as Watched'}
           </button>
         )}
-        {shelf !== 'watching' && isStarted && (
+        {isStarted && (
           <button {...closesMenu} onClick={() => setStopped(current !== 'stopped')}>
             {current === 'stopped' ? 'Resume watching' : 'Stop watching'}
           </button>

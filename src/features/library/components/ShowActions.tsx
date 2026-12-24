@@ -8,13 +8,8 @@ import { useShowActions } from '../useShowActions'
 import styles from './ShowActions.module.css'
 import { WatchCounter } from './WatchCounter'
 
-interface ShowActionsProps {
-  show: Show | SavedShow
-  size?: 'regular' | 'small'
-}
-
-/** The buttons that move a show between lists, used on cards and on the show page. */
-export function ShowActions({ show, size = 'regular' }: ShowActionsProps) {
+/** The buttons on the show page that move a show between lists. Cards use `ShowMenu`. */
+export function ShowActions({ show }: { show: Show | SavedShow }) {
   const entry = useLibraryEntry(show.id)
   const changeTimesSeen = useLibraryStore((state) => state.changeTimesSeen)
   const actions = useShowActions(show)
@@ -25,17 +20,14 @@ export function ShowActions({ show, size = 'regular' }: ShowActionsProps) {
 
   return (
     <div className={styles.actions} role="group" aria-label={`Save ${show.name}`}>
-      {/* Cards have little room, and only show these buttons on started shows. */}
-      {size === 'regular' && (
-        <Button
-          className={styles.watchlist}
-          aria-pressed={isWanted}
-          onClick={() => actions.setWanted(!isWanted)}
-        >
-          <BookmarkIcon isFilled={isWanted} />
-          {isWanted ? 'Saved to Watchlist' : 'Save to Watchlist'}
-        </Button>
-      )}
+      <Button
+        className={styles.watchlist}
+        aria-pressed={isWanted}
+        onClick={() => actions.setWanted(!isWanted)}
+      >
+        <BookmarkIcon isFilled={isWanted} />
+        {isWanted ? 'Saved to Watchlist' : 'Save to Watchlist'}
+      </Button>
       {entry && isWatched ? (
         <WatchCounter
           label={show.name}
@@ -45,8 +37,7 @@ export function ShowActions({ show, size = 'regular' }: ShowActionsProps) {
         />
       ) : (
         <Button
-          size={size}
-          variant={size === 'regular' ? 'primary' : 'secondary'}
+          variant="primary"
           disabled={actions.isPending}
           onClick={() => void actions.markShowWatched()}
         >
@@ -54,11 +45,11 @@ export function ShowActions({ show, size = 'regular' }: ShowActionsProps) {
         </Button>
       )}
       {isStarted && !isWatched && (
-        <Button size={size} onClick={() => actions.setStopped(shelf !== 'stopped')}>
+        <Button onClick={() => actions.setStopped(shelf !== 'stopped')}>
           {shelf === 'stopped' ? 'Resume watching' : 'Stop watching'}
         </Button>
       )}
-      {size === 'regular' && isStarted && (
+      {isStarted && (
         <Button variant="quiet" onClick={actions.remove}>
           Remove from library
         </Button>

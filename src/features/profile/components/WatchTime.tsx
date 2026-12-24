@@ -13,7 +13,7 @@ export function WatchTime({ stats }: { stats: ProfileStats }) {
 
   return (
     <section className={styles.time} aria-labelledby="watch-time">
-      <h2 id="watch-time">Total time watched</h2>
+      <h2 id="watch-time">Total time spent watching TV shows</h2>
       <p className={styles.total} style={{ '--characters': total.length } as CSSProperties}>
         {total}
       </p>

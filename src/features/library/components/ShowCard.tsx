@@ -8,7 +8,6 @@ import { useLibraryEntry } from '../model/store'
 import type { SavedShow, Shelf } from '../model/types'
 import { NewEpisodeBadge } from './NewEpisodeBadge'
 import { PosterRating } from './PosterRating'
-import { ShowActions } from './ShowActions'
 import styles from './ShowCard.module.css'
 import { ShowMenu } from './ShowMenu'
 import { ShowProgress } from './ShowProgress'
@@ -39,8 +38,6 @@ export const ShowCard = memo(function ShowCard({ show, shelf }: ShowCardProps) {
       <PosterRating showId={show.id} />
       {entry && <ShowMenu show={show} shelf={shelf} />}
       <p className={styles.facts}>{facts.filter(Boolean).join(', ')}</p>
-      {/* The other lists keep their actions in the menu. */}
-      {shelf === 'watching' && <ShowActions show={show} size="small" />}
     </li>
   )
 })
