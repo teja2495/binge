@@ -1,45 +1,58 @@
 # Binge
 
-Track the TV shows and episodes you watch. Data comes from the [TVmaze API](https://www.tvmaze.com/api). There is no backend: your library is saved in the browser and can be exported and imported as a file.
+Track the TV shows and episodes you watch, right in your browser.
 
-## Run it
+**[Open Binge](https://teja2495.github.io/binge/)**
+
+There is no account and no backend. Your library is saved in your browser, and you can export it to a file and import it again on another device.
+
+## Features
+
+- **Lists** for shows In Progress, Finished Watching, Stopped Watching and on your Watchlist. Progress moves shows between lists for you.
+- **Quick setup.** Type the shows you've already seen as text, like `Friends (3), Dark`, where the number is how often you watched it.
+- **Episode guide** to mark single episodes, whole seasons or whole shows, including specials.
+- **New episode labels** when a show you were caught up with airs something new.
+- **Ratings, rewatches and total watch time.**
+- **Export, import and reset** from the Profile menu.
+
+## Your data
+
+Your library is kept in this browser's local storage, so clearing site data deletes it. Export your profile now and then to keep a copy.
+
+Searches and show lookups go directly from your browser to the TVmaze API. Pictures come from TVmaze too.
+
+## Run it locally
+
+You need a current version of [Node.js](https://nodejs.org) (CI uses 24). No API key is needed.
 
 ```bash
+git clone https://github.com/teja2495/binge.git
+cd binge
 npm install
 npm run dev      # http://localhost:5180
-npm test
-npm run build    # typechecks, then writes dist/
 ```
 
-When hosting `dist/`, serve `index.html` for unknown paths so links like `/shows/82` work.
+| Command | What it does |
+| --- | --- |
+| `npm test` | Runs the unit tests |
+| `npm run typecheck` | Checks types |
+| `npm run build` | Checks types, then writes `dist/` |
+| `npm run preview` | Serves the built `dist/` |
 
-## Structure
+## Hosting
 
-```
-src/
-  app/           Router, layout, providers
-  api/tvmaze/    HTTP client, rate limiter, raw types, mapping to app types
-  features/
-    home/        The library: a page for each list, and an overview with up next, new episodes and total time
-    lists/       Lists as text like "Friends (3), Dark": onboarding on the first visit, and Edit lists in the Profile menu
-    search/      The search bar in the header, with its results below it
-    shows/       Show page, backdrop, episode guide, queries, episode rules
-    library/     Saved shows: model (pure logic + store), actions, cards
-    profile/     Watch time
-    backup/      Export, import and reset
-  shared/        UI pieces and helpers with no knowledge of features
-  styles/        Design tokens and base styles
-```
+Every push to `main` is tested, built and published to GitHub Pages by [`deploy.yml`](.github/workflows/deploy.yml).
 
-## Rules worth keeping
+To host it elsewhere, serve `dist/` and return `index.html` for unknown paths, so links like `/shows/82` work. If the site isn't at the root of its domain, build with its path: `npm run build -- --base=/my-path/`.
 
-- **Raw TVmaze types stay in `api/`.** The rest of the app uses `Show` and `Episode`.
-- **Shelves are derived.** In Progress and Finished Watching come from the marked episodes (`library/model/entry.ts`) and are never stored. Only `stopped` is, and marking another episode clears it, and `started`, which keeps a show listed as being watched or stopped before any episode is marked.
-- **New Episode** labels are derived too: a show the person was caught up with has aired something since they last watched (`hasNewEpisode`). Those shows come first in In Progress.
-- **Rewatches** are a count on each watched episode (`times`). Always total time with `minutesOf`.
-- **Specials** add watch time but don't count towards finishing a show. Unaired episodes can't be marked.
-- **Change the library through `useShowActions`**, which handles undo.
-- **Changing what is saved?** Bump `version` in `library/model/store.ts` with a `migrate`, and `FILE_VERSION` in `backup/format.ts`.
-- **Page colour comes from artwork.** `shared/lib/tint.ts` picks it and sets `--tint`; `styles/global.css` derives the other surfaces from it.
-- **Small poster first.** TVmaze only has full-size backgrounds, so `Backdrop` shows the poster until the large picture arrives.
-- **All requests go through `getJson`**, which respects TVmaze's rate limit.
+## Built with
+
+React, TypeScript, Vite, React Router, TanStack Query, Zustand and Zod. See [AGENTS.md](AGENTS.md) for how the code is organised and the rules it follows.
+
+## Credits
+
+Show data and images come from [TVmaze](https://www.tvmaze.com), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Binge is not affiliated with TVmaze.
+
+## License
+
+The code is available under the [MIT License](LICENSE).

@@ -12,6 +12,9 @@ coverage/
 *.local
 .claude/
 
+# Exported profiles hold a real person's library
+binge-profile-*.json
+
 # Logs
 *.log
 
